@@ -1,16 +1,19 @@
 <!DOCTYPE html>
 <!-- Copyright (c) 2026 CBN - Tous droits réservés. Toute reproduction ou diffusion sans autorisation est interdite. -->
 <html lang="fr">
-<link rel="icon" type="image/png" href="icone-192.png">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
-<link rel="manifest" href="manifest.json">
 <title>Gestion (vierge) By CBN</title>
-<link rel="icon" type="image/png" href="icone-192.png">
+<meta name="theme-color" content="#0f172a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gestion">
+<link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icone-192.png">
 <link rel="apple-touch-icon" href="icone-192.png">
 <style>
+#inst[hidden],#instbt[hidden]{display:none!important}
 :root{--bg:#f6f7f9;--card:#fff;--tx:#1b2330;--mu:#6b7585;--ac:#1d5fd6;--bd:#dde1e8;--we:#eef0f4;--fe:#fdeedd;--ok:#16794a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161d;--card:#1b212b;--tx:#e8ecf2;--mu:#96a0b0;--ac:#6ea2ff;--bd:#2c3441;--we:#171c24;--fe:#3a2c1a;--ok:#4cc58b;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#12161d;--card:#1b212b;--tx:#e8ecf2;--mu:#96a0b0;--ac:#6ea2ff;--bd:#2c3441;--we:#171c24;--fe:#3a2c1a;--ok:#4cc58b;color-scheme:dark}
@@ -49,8 +52,8 @@ textarea{width:100%;min-height:90px;border:1px solid var(--bd);border-radius:8px
 </head>
 <body>
 <main>
+<div id="inst" class="card" hidden style="display:flex;gap:10px;align-items:center;justify-content:space-between"><span id="insttx" style="font-size:14px"></span><span style="display:flex;gap:6px;flex:none"><button class="p" id="instbt">Installer</button><button id="instx" style="border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:10px 12px;font-size:15px" aria-label="Fermer">✕</button></span></div>
 <h1 style="display:flex;align-items:center;gap:10px"><img id="logo" src="icone-192.png" width="52" height="52" alt="" style="border-radius:50%;flex:none"><span>Gestion <em style="font-size:.55em;font-weight:400;color:var(--mu)">By CBN</em></span></h1>
-<script>(function(){var l=document.querySelector('link[rel="icon"]');document.getElementById("logo").src=l.href;var a=document.createElement("link");a.rel="apple-touch-icon";a.href=l.href;document.head.appendChild(a)})()</script>
 <div class="tabs"><button data-t="hb">Habilitations</button><button data-t="cp">Congés</button><button data-t="an">Annuel</button><button data-t="cal" class="on">Gestion journalière</button><button data-t="shr">Suivi HR/RC</button><button data-t="ij">Suivi IJAT</button><button data-t="xs">Suivi HS</button><button data-t="cet">CET</button><button data-t="ar">Arrêts</button><button data-t="rl">Relèves</button><button data-t="bil">Bilan</button><button data-t="reg">Réglages</button></div>
 <div id="bkr"></div>
 <section id="cal"></section>
@@ -538,9 +541,17 @@ renderCal();renderBil();renderReg();bkRemind();
 try{document.querySelector('.tabs button.on').scrollIntoView({inline:'center',block:'nearest'})}catch(e){}
 setTimeout(scrollToday,350);try{history.scrollRestoration='manual'}catch(e){}
 </script><script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js');
-  }
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(e){console.warn('SW',e)})})}
+(function(){
+var box=document.getElementById('inst'),tx=document.getElementById('insttx'),bt=document.getElementById('instbt'),dp=null;
+var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(standalone)return;
+try{if(localStorage.getItem('inst_off'))return}catch(e){}
+document.getElementById('instx').onclick=function(){box.hidden=true;try{localStorage.setItem('inst_off','1')}catch(e){}};
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;tx.textContent='Installer Gestion sur cet appareil pour l’ouvrir comme une application.';bt.hidden=false;box.hidden=false});
+bt.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.finally(function(){dp=null;box.hidden=true})};
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)){tx.textContent='Pour installer : touchez Partager (carré avec flèche) puis « Sur l’écran d’accueil ».';bt.hidden=true;box.hidden=false}
+})();
 </script>
 <footer style="text-align:center; padding:16px; font-size:12px; color:#64748b; margin-top:20px;">
   © 2026 CBN - Tous droits réservés • 
