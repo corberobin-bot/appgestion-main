@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<!-- Copyright (c) 2026 CBN - Tous droits réservés. Toute reproduction ou diffusion sans autorisation est interdite. -->
+<html lang="fr">
+<link rel="icon" type="image/png" href="icone-192.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<link rel="manifest" href="manifest.json">
+<title>Gestion (vierge) By CBN</title>
+<link rel="icon" type="image/png" href="icone-192.png">
+<link rel="icon" type="image/png" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b2330;--mu:#6b7585;--ac:#1d5fd6;--bd:#dde1e8;--we:#eef0f4;--fe:#fdeedd;--ok:#16794a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161d;--card:#1b212b;--tx:#e8ecf2;--mu:#96a0b0;--ac:#6ea2ff;--bd:#2c3441;--we:#171c24;--fe:#3a2c1a;--ok:#4cc58b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12161d;--card:#1b212b;--tx:#e8ecf2;--mu:#96a0b0;--ac:#6ea2ff;--bd:#2c3441;--we:#171c24;--fe:#3a2c1a;--ok:#4cc58b;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:12px}
+h1{font-size:20px;margin:4px 0 10px}
+.tabs{display:flex;gap:6px;margin:0 -12px 12px;padding:8px 12px;overflow-x:auto;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--bd)}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--bg)}
+.tabs button{flex:1 0 auto;padding:10px 12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font-size:14px}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
+.card.we{background:var(--we)}.card.fe{background:var(--fe)}
+label{display:block;font-size:13px;color:var(--mu);margin-bottom:2px}
+input{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font-size:16px}
+input[type=checkbox]{width:22px;height:22px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.yr{display:flex;align-items:center;gap:10px}.yr input{font-size:22px;font-weight:600;max-width:120px;text-align:center}
+.months{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.months button{padding:8px 2px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;font-size:13px}
+.months button.on{border-color:var(--ac);outline:2px solid var(--ac)}
+.months small{display:block;color:var(--mu);font-size:11px}
+.hd{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin-bottom:8px;text-transform:capitalize}
+.hd span{font-weight:400;font-size:12px;color:var(--mu);text-transform:none}
+.res{margin-top:8px;font-size:14px;color:var(--mu)}.res b{color:var(--ok)}
+.row{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+th,td{padding:7px 8px;border-bottom:1px solid var(--bd);text-align:right}th:first-child,td:first-child{text-align:left}
+tfoot td{font-weight:700}
+button.p{padding:10px 14px;border:0;border-radius:8px;background:var(--ac);color:#fff;font-size:15px}
+textarea{width:100%;min-height:90px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);padding:8px;font:13px monospace}
+.n{font-size:13px;color:var(--mu)}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cg b{font-size:12px;color:var(--mu);text-align:center;font-weight:500}.cg button{aspect-ratio:1;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font-size:15px;padding:0;line-height:1.1}.cg button small{display:block;font-size:10px;font-weight:700}.cg button.we{background:var(--we);color:var(--mu)}.cg button.fe{background:var(--fe)}.cg button.v{background:var(--ac);color:#fff;border-color:var(--ac)}.bad{color:#c0392b}.card.today{outline:2px solid var(--ac);outline-offset:-2px}.warn{color:#c77700}.ok{color:var(--ok)}
+.an{border-collapse:collapse;font-size:11px}.an td{border:1px solid var(--bd);padding:3px 3px;text-align:center;min-width:27px;white-space:nowrap}.an td:first-child{position:sticky;left:0;background:var(--card);text-align:left;min-width:64px;font-weight:600;z-index:1}.an .we{background:var(--we)}.an .fe{background:var(--fe)}.an .td{outline:2px solid var(--ac);outline-offset:-2px}.an .cc{color:#fff;font-weight:700;font-size:10px}.an .vs{background:rgba(255,235,120,.55)}.an td.tt{font-weight:700;background:rgba(29,95,214,.12)}.an .df{background:rgba(192,57,43,.35)}.an input.sgi{width:38px;padding:2px 0;border:0;background:transparent;color:inherit;font-size:11px;text-align:center}.cg button.vs{box-shadow:inset 0 -4px 0 rgba(235,200,40,.95)}.cg button.vs:not(.v){background:rgba(255,235,120,.55)}.cg button.br,.cg button.br.vs{background:var(--ac);color:#fff;border-color:var(--ac);box-shadow:none}
+</style>
+</head>
+<body>
+<main>
+<h1 style="display:flex;align-items:center;gap:10px"><img id="logo" src="icone-192.png" width="52" height="52" alt="" style="border-radius:50%;flex:none"><span>Gestion <em style="font-size:.55em;font-weight:400;color:var(--mu)">By CBN</em></span></h1>
+<script>(function(){var l=document.querySelector('link[rel="icon"]');document.getElementById("logo").src=l.href;var a=document.createElement("link");a.rel="apple-touch-icon";a.href=l.href;document.head.appendChild(a)})()</script>
+<div class="tabs"><button data-t="hb">Habilitations</button><button data-t="cp">Congés</button><button data-t="an">Annuel</button><button data-t="cal" class="on">Gestion journalière</button><button data-t="shr">Suivi HR/RC</button><button data-t="ij">Suivi IJAT</button><button data-t="xs">Suivi HS</button><button data-t="cet">CET</button><button data-t="ar">Arrêts</button><button data-t="rl">Relèves</button><button data-t="bil">Bilan</button><button data-t="reg">Réglages</button></div>
+<div id="bkr"></div>
+<section id="cal"></section>
+<section id="an" hidden></section>
+<section id="cp" hidden></section>
+<section id="cet" hidden></section>
+<section id="ij" hidden></section>
+<section id="ar" hidden></section>
+<section id="shr" hidden></section>
+<section id="hb" hidden></section>
+<section id="rl" hidden></section>
+<section id="xs" hidden></section>
+<section id="bil" hidden></section>
+<section id="reg" hidden></section>
+</main>
+<script>
+var KEY='gestion-heures-v1';
+var S={year:2027,month:0,set:{base:468,rate:15.21,ijat:46.42,ijatNet:42},days:{}};
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.set)S=o}}catch(e){}
+function habMig(){try{if(!S.habv){if(S.hab)['h','r','dur','f'].forEach(function(k){var o=S.hab[k];if(!o)return;var n={};Object.keys(o).forEach(function(i){var j=+i;n[j>=6?j+2:j]=o[i]});S.hab[k]=n});S.habv=2;save()}}catch(e){}}
+habMig();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var $=function(s){return document.querySelector(s)};
+var MOIS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+function pad(n){return String(n).padStart(2,'0')}
+function hm(m){var s=m<0?'-':'';m=Math.abs(Math.round(m));return s+Math.floor(m/60)+'h'+pad(m%60)}
+function eur(n){return n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'}
+function tm(t){if(!t)return null;var p=t.split(':');return +p[0]*60+ +p[1]}
+function key(y,m,d){return y+'-'+pad(m+1)+'-'+pad(d)}
+function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;return new Date(y,mo-1,da)}
+function holidays(y){var E=easter(y),H={},add=function(dt,n){H[key(dt.getFullYear(),dt.getMonth(),dt.getDate())]=n};
+ var pl=function(n){return new Date(E.getFullYear(),E.getMonth(),E.getDate()+n)};
+ add(new Date(y,0,1),'Jour de l’an');add(pl(1),'Lundi de Pâques');add(new Date(y,4,1),'Fête du travail');add(new Date(y,4,8),'Victoire 1945');add(pl(39),'Ascension');add(pl(50),'Lundi de Pentecôte');add(new Date(y,6,14),'Fête nationale');add(new Date(y,7,15),'Assomption');add(new Date(y,10,1),'Toussaint');add(new Date(y,10,11),'Armistice');add(new Date(y,11,25),'Noël');return H}
+function calc(d,k){if(!d)return null;var ho=(d.hso!=null&&String(d.hso).trim()!=='')?pHM(d.hso):null;
+ if(!d.s||!d.e){if(ho==null)return null;var h0=ho/60*RK('rate',k),i0=d.ij?RK('ijat',k):0;return {vac:0,hs:ho,hsE:h0,ij:i0,tot:h0+i0,fin:0,amp:0}}
+ var s=tm(d.s),e=tm(d.e);if(e<s)e+=1440;e+=(+d.ed||0)*1440;
+ var pause=(+d.m||0)+(+d.v||0)+(+d.i||0),vac=e-s-pause,hs=ho!=null?ho:Math.max(0,vac-S.set.base),hsE=hs/60*RK('rate',k),ij=d.ij?RK('ijat',k):0;
+ return {vac:vac,hs:hs,hsE:hsE,ij:ij,tot:hsE+ij,fin:(s+S.set.base+pause)%1440,amp:e-s}}
+function posOf(k){var D=S.days[k];if(D&&D.hp!=null)return String(D.hp);return (S.cp&&S.cp[k])||''}
+function dayCard(y,m,d,H){var k=key(y,m,d),dt=new Date(y,m,d),wd=dt.getDay(),we=wd===0||wd===6,fe=H[k],D=S.days[k]||{};
+ var cls='card'+(fe?' fe':we?' we':'')+(k===key(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())?' today':'');
+ var lab=dt.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric'})+(D.note?' 🔔':'');
+ return '<div class="'+cls+'" data-k="'+k+'"><div class="hd">'+lab+'<span>'+(fe||(we?'Week-end':''))+(vsDay(k)?' · vac. '+vsDay(k).toLowerCase():'')+'</span></div>'+
+ '<div class="g"><div><label>Mission</label><input type="text" data-f="mi" placeholder="Nom de la mission" value="'+String(D.mi||'').replace(/"/g,'&quot;')+'"></div><div><label>Vacation</label><input type="text" data-f="vc" placeholder="Vacation" value="'+String(D.vc||'').replace(/"/g,'&quot;')+'"></div></div>'+
+ '<div class="g" style="margin-top:8px"><div><label>Prise de service</label><input type="time" data-f="s" value="'+(D.s||'')+'"></div><div><label>Fin de service</label><input type="time" data-f="e" value="'+(D.e||'')+'"></div></div>'+
+ '<div class="g3" style="margin-top:8px"><div><label>Repas midi (min)</label><input type="number" inputmode="numeric" min="0" data-f="m" value="'+(D.m||'')+'"></div><div><label>Repas soir (min)</label><input type="number" inputmode="numeric" min="0" data-f="v" value="'+(D.v||'')+'"></div><div><label>Interruption (min)</label><input type="number" inputmode="numeric" min="0" data-f="i" value="'+(D.i||'')+'"></div></div>'+
+ '<div class="g" style="margin-top:8px"><div><label>Position / note (reprend le code posé dans Congés)</label><input type="text" data-f="hp" value="'+posOf(k).replace(/"/g,'&quot;')+'"></div><div><label>Début des heures sup. à</label><div class="hsd" style="padding:9px 0;font-size:16px;font-weight:600">—</div></div></div>'+
+ '<div class="hsb" style="margin-top:8px;padding:9px 10px;background:var(--bg);border:1px solid var(--bd);border-radius:8px;font-size:15px"></div>'+
+ '<div style="margin-top:8px"><label>HR : ajouter ou enlever des heures (ex. +1:30 ou -2:00)</label><input type="text" data-f="ha" placeholder="0:00" value="'+String(D.ha||'').replace(/"/g,'&quot;')+'"></div>'+'<div style="margin-top:8px"><label>📝 Notes du jour</label><textarea data-f="note" rows="3" placeholder="Saisir une note pour cette journée..." style="width:100%;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);resize:vertical">'+String(D.note||'')+'</textarea></div>'+
+ '<details style="margin-top:6px"><summary class="n">HR du jour imposée (remplace l’automatique)</summary><input type="text" data-f="hr" placeholder="± h:mm, ex. 1:30 ou -2:00" value="'+String(D.hr||'').replace(/"/g,'')+'"></details>'+
+ '<div class="g" style="margin-top:8px"><div><label>Départ du déplacement</label><input type="time" data-f="dp" value="'+(D.dp||'')+'"></div><div class="n" style="align-self:end">IJAT à partir de <b class="ob">—</b></div></div><div class="row"><input type="checkbox" data-f="ij"'+(D.ij?' checked':'')+'><span>IJAT obtenue ce jour</span></div><div class="res"></div></div>'}
+function showRes(card){var D=S.days[card.dataset.k],r=calc(D,card.dataset.k),el=card.querySelector('.res');
+ var hd=card.querySelector('.hsd');if(hd){var s0=D&&D.s?tm(D.s):null;if(s0==null)hd.textContent='—';else{var o2=s0+S.set.base+(+D.m||0)+(+D.v||0)+(+D.i||0);hd.textContent=clk(o2)+(o2>=1440?' (J+1)':'')}}
+ var ob=card.querySelector('.ob'),sug=false;if(D&&D.dp){var o=tm(D.dp)+R('ijh',720);ob.textContent=pad(Math.floor((o%1440)/60))+'h'+pad(o%60);if(D.e){var ee=tm(D.e);if(ee<tm(D.dp))ee+=1440;sug=ee>=o&&!D.ij}}else if(ob)ob.textContent='—';
+ var hpI=card.querySelector('[data-f="hp"]');if(hpI){var dd2=rcDup(card.dataset.k);hpI.style.color=dd2?'#c0392b':'';hpI.style.borderColor=dd2?'#c0392b':''}var hb=card.querySelector('.hsb');if(hb)hb.innerHTML=(r?'HS du jour : <b>'+hm(r.hs)+'</b>'+(D&&D.hso!=null&&String(D.hso).trim()!==''?' (HS saisies dans Annuel)':'')+'<div class="n">Vacation '+hm(r.vac)+' − DMJ '+hm(S.set.base)+' · repas et interruptions décomptés : '+((+D.m||0)+(+D.v||0)+(+D.i||0))+' min</div>':'HS du jour : <b>—</b>')+hrLine(card.dataset.k);
+ if(!r){el.textContent='Renseignez prise et fin de service.';return}
+ el.innerHTML='Temps de vacation : <b>'+hm(r.vac)+'</b> · fin légale théorique : '+pad(Math.floor(r.fin/60))+'h'+pad(r.fin%60)+'<br>Heures sup : <b>'+hm(r.hs)+'</b> ('+eur(r.hsE)+')'+(r.ij?' · IJAT '+eur(r.ij):'')+' · Gain du jour : <b>'+eur(r.tot)+'</b>'+(sug?'<br>Fin de service après l’heure d’obtention : pensez à cocher l’IJAT.':'')}
+function monthNotes(y,m){
+ var out='',nd=new Date(y,m+1,0).getDate();
+ for(var d=1;d<=nd;d++){
+   var k=key(y,m,d),D=S.days[k];
+   if(D&&D.note&&D.note.trim()){
+     out+='<div><b>'+pad(d)+'/'+pad(m+1)+'</b> : '+D.note+'</div>';
+   }
+ }
+ return out||'<div class="n">Aucune note ce mois.</div>';
+}function monthTotals(y,m){var n=new Date(y,m+1,0).getDate(),t={j:0,vac:0,hs:0,hsE:0,ij:0,nij:0};
+ for(var d=1;d<=n;d++){var r=calc(S.days[key(y,m,d)],key(y,m,d));if(r){t.j++;t.vac+=r.vac;t.hs+=r.hs;t.hsE+=r.hsE}var Dd=S.days[key(y,m,d)];if(Dd&&Dd.ij){t.nij++;t.ij+=RK('ijat',key(y,m,d))}}return t}
+function dashboardFill(){
+ var e=document.getElementById('dash');
+ if(!e)return;
+
+ var hr=0;
+ try{
+   hr=hrOpen(S.year,3);
+ }catch(err){}
+
+ var t={nij:0,ij:0};
+ for(var m=0;m<12;m++){
+   var mt=monthTotals(S.year,m);
+   t.nij+=mt.nij;
+   t.ij+=mt.ij;
+ }
+var st=cpStats(S.year,holidays(S.year));
+
+ e.innerHTML=
+ '<b>HR :</b> '+hm(hr)+' ('+((hr/R("jour",473)).toFixed(2))+' jours)'
+ +'<br><b>IJAT :</b> '+t.nij+' jour'+(t.nij>1?'s':'')
+ +' ('+eur(t.ij)+')'
+ +'<br><b>CA restants :</b> '+(R("ca",25)-st.n.CA)
+ +'<br><b>CF restants :</b> '+(R("cf",15)-st.n.CF)
+ +'<br><b>CRTT restants :</b> '+(R("crtt",10)-st.n.CRTT);
+}
+
+function renderCal(){var y=S.year,H=holidays(y),h='<div class="card"><div class="yr"><label style="margin:0;font-size:15px;color:var(--tx)">Année du calendrier</label><input id="yr" type="number" inputmode="numeric" value="'+y+'"></div><div style="margin-top:8px"><label>Zone scolaire (pour les vacances scolaires)</label><select id="zn" style="width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font-size:16px"><option value="">À choisir</option>'+['A','B','C'].map(function(z){return '<option value="'+z+'"'+(S.zone===z?' selected':'')+'>Zone '+z+'</option>'}).join('')+'</select></div><div class="n" style="margin-top:6px">Tout le calendrier (jours, week-ends, jours fériés) se calcule à partir de cette année.</div></div><div class="months">';
+ for(var i=0;i<12;i++){var t=monthTotals(y,i);h+='<button data-m="'+i+'" class="'+(i===S.month?'on':'')+'">'+MOIS[i].slice(0,4)+'.<small>'+(t.hs?hm(t.hs):'—')+'</small></button>'}
+ h+='</div><h2 style="font-size:18px;margin:6px 0">'+MOIS[S.month]+' '+y+'</h2>';h+='<div class="card"><b>📝 Notes du mois</b><div style="margin-top:8px">'+monthNotes(y,S.month)+'</div></div>';h+='<div class="card"><b>📊 Tableau de bord</b><div class="res" id="dash"></div></div>';
+ var n=new Date(y,S.month+1,0).getDate();for(var d=1;d<=n;d++)h+=dayCard(y,S.month,d,H);
+ $('#cal').innerHTML=h;
+dashboardFill();
+document.querySelectorAll('#cal .card[data-k]').forEach(showRes)}
+function renderBil(){var y=S.year,T={j:0,vac:0,hs:0,hsE:0,ij:0,nij:0},rows='';
+ for(var m=0;m<12;m++){var t=monthTotals(y,m);for(var k in T)T[k]+=t[k];rows+='<tr><td>'+MOIS[m]+'</td><td>'+t.j+'</td><td>'+hm(t.vac)+'</td><td>'+hm(t.hs)+'</td><td>'+eur(t.hsE)+'</td><td>'+eur(t.hsE*netRatio())+'</td><td>'+t.nij+'</td><td>'+eur(t.ij)+'</td><td>'+eur(t.hsE+t.ij)+'</td></tr>'}
+ var net=T.hsE*netRatio();
+ $('#bil').innerHTML='<div class="card sc"><table><thead><tr><th>Mois '+y+'</th><th>Jours</th><th>Vacation</th><th>HS</th><th>HS brut</th><th>HS net</th><th>IJAT</th><th>IJAT €</th><th>Total</th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr><td>Année</td><td>'+T.j+'</td><td>'+hm(T.vac)+'</td><td>'+hm(T.hs)+'</td><td>'+eur(T.hsE)+'</td><td>'+eur(T.hsE*netRatio())+'</td><td>'+T.nij+'</td><td>'+eur(T.ij)+'</td><td>'+eur(T.hsE+T.ij)+'</td></tr></tfoot></table></div><div class="card"><b>Gains HS sur l’année : '+eur(T.hsE)+' brut · '+eur(net)+' net</b><div class="n">Brut moins 6,8 % de CSG calculés sur 98,25 % du brut, comme dans votre feuille « Gestion HS » (soit 14,19 € net pour 15,21 € brut).</div></div>'}
+function renderReg(){var s=S.set;$('#reg').innerHTML='<div class="card"><div class="g"><div><label>Base journalière (min)</label><input type="number" data-s="base" value="'+s.base+'"></div><div><label>Taux HS brut (€/h)</label><input type="number" step="0.01" data-s="rate" value="'+s.rate+'"></div><div><label>IJAT brute (€)</label><input type="number" step="0.01" data-s="ijat" value="'+s.ijat+'"></div><div><label>IJAT nette (€)</label><input type="number" step="0.01" data-s="ijatNet" value="'+s.ijatNet+'"></div><div><label>CA par an</label><input type="number" data-s="ca" value="'+R('ca',25)+'"></div><div><label>CF par an</label><input type="number" data-s="cf" value="'+R('cf',15)+'"></div><div><label>CRTT par an</label><input type="number" data-s="crtt" value="'+R('crtt',10)+'"></div><div><label>CAM : CA de l’année précédente non pris (jours, à saisir)</label><input type="number" data-s="cam" value="'+(S.set.cam==null?'':S.set.cam)+'"></div><div><label>CAR : ajustement manuel (jours)</label><input type="number" data-s="car" value="'+R('car',0)+'"></div><div><label>1 jour HR/DP (min)</label><input type="number" data-s="jour" value="'+R('jour',473)+'"></div><div><label>1 jour HR/SO (min)</label><input type="number" data-s="soj" value="'+R('soj',486)+'"></div><div><label>HR samedi travaillé (min)</label><input type="number" data-s="hrsam" value="'+R('hrsam',473)+'"></div><div><label>PDJ/PDN/DN en semaine (min)</label><input type="number" data-s="pdsem" value="'+R('pdsem',255)+'"></div><div><label>PDJ/PDN/DN un samedi (min)</label><input type="number" data-s="pdsam" value="'+R('pdsam',728)+'"></div><div><label>PDJ/PDN/DN un dimanche (min)</label><input type="number" data-s="pddim" value="'+R('pddim',1456)+'"></div><div><label>HR 1ers dimanches (min)</label><input type="number" data-s="hrdim1" value="'+R('hrdim1',709)+'"></div><div><label>HR dimanches suivants (min)</label><input type="number" data-s="hrdim2" value="'+R('hrdim2',946)+'"></div><div><label>Nombre de 1ers dimanches</label><input type="number" data-s="hrndim" value="'+R('hrndim',7)+'"></div><div><label>Codes qui déduisent 1 jour d’HR (inscrits dans Position)</label><input type="text" data-hx="1" value="'+String(S.set.hrcodes==null?'RD, RC, RCN, N':S.set.hrcodes).replace(/"/g,'')+'"></div></div><div class="n" style="margin-top:8px">468 min = 7 h 48, la durée légale de votre feuille.</div></div>'+
+ '<div class="card"><b>Sauvegarde des données</b><div class="n">Vos données sont enregistrées automatiquement dans ce navigateur (LocalStorage) : elles restent même si vous fermez l’onglet. Les boutons ci-dessous servent à faire une copie de sécurité.</div><div class="g" style="margin-top:8px"><button class="p" id="bks">Sauvegarder</button><button class="p" id="bkl">Charger</button><button class="p" id="bke">Exporter en JSON</button><button class="p" id="bki">Importer un fichier</button></div><input type="file" id="bkf" accept=".json,application/json" hidden><div class="n" id="bkst" style="margin-top:8px"></div><div class="n" id="bkinfo" style="margin-top:6px"></div><details style="margin-top:10px"><summary class="n">Copier / coller le texte (passer d’un appareil à l’autre)</summary><div class="n" style="margin-top:6px">Copiez le texte ci-dessous, collez-le sur l’autre appareil, puis touchez « Restaurer ».</div><textarea id="bk"></textarea><div class="g" style="margin-top:8px"><button class="p" id="cpy">Copier</button><button class="p" id="rs">Restaurer</button></div></details></div>';
+ $('#reg').firstElementChild.insertAdjacentHTML('afterend',rtHTML());$('#bk').value=JSON.stringify(S);
+ $('#cpy').onclick=function(){S.lastExp=new Date().toISOString();save();$('#bk').value=JSON.stringify(S);bkInfo();bkRemind();var t=$('#bk');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}};
+ $('#rs').onclick=function(){try{var o=JSON.parse($('#bk').value);if(o&&o.set&&o.days){S=o;habMig();save();renderCal();renderBil();renderReg()}else alert('Texte invalide')}catch(e){alert('Texte invalide')}};bkInit()}
+document.addEventListener('input',function(e){var t=e.target;
+ if(t.id==='yr'){var v=+t.value;if(v>=1970&&v<=2200){S.year=v;save();var h=$('#yr');renderCal();$('#yr').focus();renderBil()}return}
+ if(t.dataset.s){S.set[t.dataset.s]=+t.value;save();document.querySelectorAll('#cal .card[data-k]').forEach(showRes);return}
+ var c=t.closest('.card[data-k]');if(!c||!t.dataset.f)return;var k=c.dataset.k,D=S.days[k]||(S.days[k]={});
+ D[t.dataset.f]=t.type==='checkbox'?t.checked:t.value;save();showRes(c)});
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.m!==undefined){S.month=+b.dataset.m;save();renderCal();window.scrollTo(0,0)}
+ if(b.dataset.t){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});['cal','an','cp','cet','ij','xs','ar','shr','hb','rl','bil','reg'].forEach(function(id){$('#'+id).hidden=id!==b.dataset.t});if(b.dataset.t==='cal')renderCal();if(b.dataset.t==='bil')renderBil();if(b.dataset.t==='an')renderAN();if(b.dataset.t==='cp')renderCP();if(b.dataset.t==='cet')renderCET();if(b.dataset.t==='hr')renderHR();if(b.dataset.t==='ij')renderIJ();if(b.dataset.t==='ar')renderAR();if(b.dataset.t==='shr')renderSHR();if(b.dataset.t==='hb')renderHB();if(b.dataset.t==='rl')renderRL();if(b.dataset.t==='xs')renderXS();if(b.dataset.t==='reg')renderReg()}});
+var cpM=0,CODES=['','CA','CAS','CF','CRTT','CAM','CAR','CET','ASA','PDJ','PDN','DN','N','DP','Form','PRU','JET','RC','AEA','SO','ROC'],WKC=['','PDJ','PDN','DN','N','DP','Form','PRU','JET','RC','CAM','CAR','AEA','SO','ROC'],XCODES=['PDJ','PDN','DN','CAM','CAR','DP','N','Form','PRU','JET','RC','AEA','SO','ROC'],LV=['CA','CAS','CF','CRTT','CET'];
+var GV=['#a7e3b5','#0b3d1e'],GO=['#fdba74','#431407'],GB=['#3b82f6','#ffffff'],GP=['#8b5cf6','#ffffff'],CG={CA:GV,CAS:GV,CF:GV,CRTT:GV,CAM:GV,CAR:GV,Form:GO,PRU:GO,JET:GO,DP:['#f4a3a3','#3b0d0d'],DN:GB,N:GB,RC:GB,PDJ:GP,PDN:GP,CET:['#f9a8d4','#500724'],AEA:['#5eead4','#042f2e'],SO:['#5eead4','#042f2e'],ROC:['#5eead4','#042f2e']};
+function cgs(c){return c&&CG[c]?' style="background:'+CG[c][0]+';color:'+CG[c][1]+';border-color:'+CG[c][0]+'"':''}
+function cgLegend(){var f=function(g,t){return '<span style="background:'+g[0]+';color:'+g[1]+';padding:1px 7px;border-radius:5px;margin-right:4px;display:inline-block;margin-bottom:3px">'+t+'</span>'};return f(GV,'CA, CAS, CF, CRTT, CAM, CAR')+f(CG.DP,'DP')+f(GO,'Form, PRU, JET')+f(GB,'DN, N, RC')+f(GP,'PDJ, PDN')+f(CG.CET,'CET')}
+function R(k,d){return S.set[k]==null?d:S.set[k]}
+function cpStats(y,H){S.cp=S.cp||{};var n={CA:0,CAS:0,CF:0,CRTT:0,CET:0,CAM:0,CAR:0,ASA:0},pm=[0,0,0,0,0,0,0,0,0,0,0,0],nWin=0,n8=0,per=0,bad=0,cur=null;
+ function close(){if(cur&&cur.cf){per++;if(!cur.ca)bad++}cur=null}
+ for(var mo=0;mo<12;mo++){var nd=new Date(y,mo+1,0).getDate();for(var d=1;d<=nd;d++){var k=key(y,mo,d),c=S.cp[k],wd=new Date(y,mo,d).getDay(),free=wd===0||wd===6||H[k];
+  if(c&&n[c]!=null&&!(wd===0||wd===6)){n[c]++;pm[mo]++;if(c==='CA'&&(mo<=3||mo>=10)){nWin++;if(!(mo===3&&d===30))n8++}
+   if(!cur)cur={cf:false,ca:false};if(c==='CF'||c==='CRTT')cur.cf=true;else if(c!=='CET')cur.ca=true}
+  else if(!free&&cur)close()}}
+ close();return {n:n,pm:pm,nWin:nWin,n8:n8,per:per,bad:bad}}
+function renderCP(){S.cp=S.cp||{};var y=S.year,H=holidays(y),m=cpM,st=cpStats(y,H),cas=st.n8>=8?2:(st.nWin>=5?1:0),h='<div class="card"><b>Congés '+y+'</b><div class="n">Touchez un jour pour changer son code : CA → CAS → CF → CRTT → CAM → CAR → CET → ASA → PDJ → PDN → DN → N → DP → Form → PRU → JET → RC → AEA → SO → ROC → vide. Le week-end n’accepte que PDJ, PDN, DN, N, DP, Form, PRU, JET, RC, AEA, SO, ROC, CAM et CAR, et passe en bleu quand le vendredi avant et le lundi après sont posés en congé ; les jours fériés (en orange) sont modifiables.</div><div class="n" style="margin-top:6px">'+cgLegend()+'</div><div class="n" style="margin-top:8px"><b>CAM</b> : jours de congés de l’année précédente non pris (pas de nombre fixé : le reliquat se saisit dans Réglages).<br><b>CAR</b> : 1 CAR est crédité pour une semaine de congés composée uniquement de CA (ni CAS, ni CRTT, ni CF, ni CET…), lorsque l’on travaille le samedi du début et le samedi de la fin de la période. Cela ne s’applique qu’à <b>une seule semaine</b> de CA : rien si la période dépasse une semaine.</div>'+carInfo()+'</div><div class="months">';
+ for(var i=0;i<12;i++)h+='<button data-cm="'+i+'" class="'+(i===m?'on':'')+'">'+MOIS[i].slice(0,4)+'.<small>'+(st.pm[i]||'—')+'</small></button>';
+ h+='</div><div class="card"><div class="hd">'+MOIS[m]+' '+y+'</div><div class="cg">';
+ ['L','M','M','J','V','S','D'].forEach(function(x){h+='<b>'+x+'</b>'});
+ for(var p=(new Date(y,m,1).getDay()+6)%7;p>0;p--)h+='<i></i>';
+ var nd=new Date(y,m+1,0).getDate();
+ for(var d=1;d<=nd;d++){var k=key(y,m,d),wd=new Date(y,m,d).getDay(),we=wd===0||wd===6,c=S.cp[k]||'';
+  var vs=vsDay(k)?' vs':'';var br=false;if(we){var of=wd===6?[-1,2]:[-2,1],da=new Date(y,m,d+of[0]),db2=new Date(y,m,d+of[1]);br=!!(LB.indexOf(S.cp[key(da.getFullYear(),da.getMonth(),da.getDate())])>=0&&LB.indexOf(S.cp[key(db2.getFullYear(),db2.getMonth(),db2.getDate())])>=0)}
+  if(we)h+='<button data-c="'+k+'" class="'+(c?'v':'we'+(br?' br':''))+vs+'"'+(rcDup(k)?RCRED:cgs(c))+' title="'+(br?'Week-end entre deux jours de congé':vsDay(k))+'">'+d+'<small>'+c+'</small></button>';
+  else h+='<button data-c="'+k+'" class="'+(c?'v':H[k]?'fe':'')+vs+'"'+(rcDup(k)?RCRED:cgs(c))+' title="'+(H[k]||'')+'">'+d+'<small>'+c+'</small></button>'}
+ h+='</div></div>';
+ h+=vsCard(y);var rows=[
+ ['CA',R('ca',25)],
+ ['CAS',cas],
+ ['CF',R('cf',15)],
+ ['CRTT',R('crtt',10)],
+ ['ASA',R('asa',0)]
+],tr='',tp=0,td=0;
+ rows.forEach(function(r){var po=st.n[r[0]]+(r[0]==='CF'?arrDed(y).cf:r[0]==='CRTT'?arrDed(y).rtt:0),re=r[1]-po;tp+=po;td+=r[1];tr+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+po+'</td><td class="'+(re<0?'bad':'')+'">'+re+'</td></tr>'});
+ tr+=camCarRows(y)+cetRow();h+='<div class="card sc"><table><thead><tr><th>Type</th><th>Droits</th><th>Posés</th><th>Reste</th></tr></thead><tbody>'+tr+'</tbody><tfoot><tr><td>Total</td><td>'+td+'</td><td>'+tp+'</td><td>'+(td-tp)+'</td></tr></tfoot></table></div>';
+ var w='';if(st.per>4)w+='<div class="bad">CF/CRTT : '+st.per+' périodes posées (4 maximum).</div>';if(st.bad)w+='<div class="bad">'+st.bad+' période(s) de CF/CRTT sans CA ou CAS accolé.</div>';
+ h+='<div class="card">'+(arrDed(y).cf||arrDed(y).rtt?'<div class="n">Les jours posés incluent les décomptes liés aux arrêts : '+arrDed(y).cf+' CF et '+arrDed(y).rtt+' RTT (onglet Arrêts).</div>':'')+(w||'<div>Aucune alerte sur les CF/CRTT.</div>')+'<div class="n" style="margin-top:6px">CF/CRTT : accolés à au moins 1 CA, en 4 périodes maximum ('+st.per+' posée'+(st.per>1?'s':'')+').<br>CAS : 1 jour pour 5 à 7 CA pris du 01/01 au 30/04 et du 01/11 au 31/12 ; 2 jours pour 8 CA (du 01/01 au 29/04 et du 01/11 au 31/12). CA pris sur ces périodes : '+st.nWin+'.</div></div>';
+ h+=relCard();h+=cpMonthTable(y);$('#cp').innerHTML=h}
+function cpMonthTable(y){S.cp=S.cp||{};var T={CA:0,CAS:0,CF:0,CRTT:0,CET:0,PDJ:0,PDN:0,DN:0,CAM:0,CAR:0,DP:0,N:0,Form:0,PRU:0,JET:0,RC:0,AEA:0,SO:0,ROC:0},rows='';
+ for(var mo=0;mo<12;mo++){var c={CA:0,CAS:0,CF:0,CRTT:0,CET:0,PDJ:0,PDN:0,DN:0,CAM:0,CAR:0,DP:0,N:0,Form:0,PRU:0,JET:0,RC:0,AEA:0,SO:0,ROC:0},nd=new Date(y,mo+1,0).getDate();
+  for(var d=1;d<=nd;d++){var k=key(y,mo,d),wd=new Date(y,mo,d).getDay(),cd=S.cp[k];if(cd&&c[cd]!=null&&(XCODES.indexOf(cd)>=0||(wd!==0&&wd!==6)))c[cd]++}
+  var s=c.CA+c.CAS+c.CF+c.CRTT+c.CET;LV.concat(XCODES).forEach(function(t){T[t]+=c[t]});
+  rows+='<tr><td>'+MOIS[mo]+'</td><td>'+(c.CA||'')+'</td><td>'+(c.CAS||'')+'</td><td>'+(c.CF||'')+'</td><td>'+(c.CRTT||'')+'</td><td>'+(c.CET||'')+'</td><td><b>'+(s||'')+'</b></td>'+XCODES.map(function(t){return '<td>'+(c[t]||'')+'</td>'}).join('')+'</tr>'}
+ return '<div class="card sc"><b>Récapitulatif des jours pris par mois</b><table style="margin-top:8px"><thead><tr><th>Mois</th><th>CA</th><th>CAS</th><th>CF</th><th>CRTT</th><th>CET</th><th>Total</th>'+XCODES.map(function(t){return '<th>'+t+'</th>'}).join('')+'</tr></thead><tbody>'+rows+'</tbody><tfoot><tr><td>Année '+y+'</td><td>'+T.CA+'</td><td>'+T.CAS+'</td><td>'+T.CF+'</td><td>'+T.CRTT+'</td><td>'+T.CET+'</td><td>'+(T.CA+T.CAS+T.CF+T.CRTT+T.CET)+'</td>'+XCODES.map(function(t){return '<td>'+T[t]+'</td>'}).join('')+'</tr></tfoot></table></div>'}
+function relText(){var jr=R('jour',473),a=R('relCF',3)-R('relCFp',0),b=R('relRTT',3)-R('relRTTp',0);return 'CF restants : <b>'+a+' j</b> ('+hm(a*jr)+') · RTT restants : <b>'+b+' j</b> ('+hm(b*jr)+')<br>1 jour = 7h53, comme dans votre feuille.'}
+function relCard(){var f=function(k,d,l){return '<div><label>'+l+'</label><input type="number" min="0" data-r="'+k+'" value="'+R(k,d)+'"></div>'};
+ return '<div class="card"><b>Reliquat à prendre en repos</b><div class="n">Les 3 CF et 3 RTT restants, à poser en repos (en jours).</div><div class="g" style="margin-top:8px">'+f('relCF',3,'CF : reliquat')+f('relCFp',0,'CF : pris')+f('relRTT',3,'RTT : reliquat')+f('relRTTp',0,'RTT : pris')+'</div><div class="res" id="rel">'+relText()+'</div></div>'}
+document.addEventListener('input',function(e){var t=e.target;if(t.dataset&&t.dataset.r){S.set[t.dataset.r]=+t.value;save();$('#rel').innerHTML=relText()}});
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.cm!==undefined){cpM=+b.dataset.cm;renderCP()}
+ if(b.dataset.c){S.cp=S.cp||{};var cu=S.cp[b.dataset.c]||'',dd=new Date(b.dataset.c+'T00:00').getDay(),L=(dd===0||dd===6)?WKC:CODES,nx=L[(L.indexOf(cu)+1)%L.length];if(nx)S.cp[b.dataset.c]=nx;else delete S.cp[b.dataset.c];cpToPos(b.dataset.c,cu,nx);cpHR(b.dataset.c,cu,nx);save();renderCP()}});
+function syncCet(){if(!S.cetY){S.cetY={};if(S.cet)S.cetY[S.year]=S.cet}S.cetY[S.year]=S.cetY[S.year]||{};S.cet=S.cetY[S.year]}
+function cv(k,d){syncCet();var v=S.cet[k];return v==null?d:v}
+function wdays(a,b){if(!a||!b)return 0;var d=new Date(a+'T00:00'),e=new Date(b+'T00:00'),n=0,Hs={};while(d<=e){var y=d.getFullYear();Hs[y]=Hs[y]||holidays(y);var w=d.getDay();if(w&&w<6&&!Hs[y][key(y,d.getMonth(),d.getDate())])n++;d.setDate(d.getDate()+1)}return n}
+function cetCalc(){var c={hist:cv('h0',0)+cv('h1',0)+cv('h2',0),deb:cv('deb',0),pay:cetPay().j,plan:cv('pl0',0)+cv('pl1',0)+cv('pl2',0),hp:cv('hp0',0)+cv('hp1',0)+cv('hp2',0),pris:0};
+ for(var i=0;i<6;i++)c.pris+=cv('j'+i,0);cetAuto(S.year).forEach(function(p){c.pris+=p.j});c.solde=c.deb-c.pay+c.plan;var pr=cv('prio',0),fp,fh;if(pr===0){fp=Math.min(c.pris,Math.max(0,c.solde));fh=c.pris-fp}else{fh=Math.min(c.pris,Math.max(0,c.hist));fp=c.pris-fh}c.fp=fp;c.fh=fh;c.per=c.solde-fp;c.histF=c.hist-fh;c.tot=c.per+c.histF;c.brut=cetPay().b;return c}
+function cetText(){var c=cetCalc();return 'Solde pérenne (début d’année − jours payés + jours du plan de congés) : <b>'+c.solde+' j</b><br>Jours pris : <b>'+c.pris+' j</b> (pérenne '+c.fp+' · historique '+c.fh+')<br>Total CET pérenne : <b class="'+(c.per>R('cetmax',60)?'bad':'')+'">'+c.per+' / '+R('cetmax',60)+' j</b>'+(c.per>R('cetmax',60)?'<br><span class="bad">Le plafond de '+R('cetmax',60)+' jours est dépassé.</span>':'')+'<br>CET historique restant : <b class="'+(c.histF<0?'bad':'')+'">'+c.histF+' j</b> (début d’année : '+c.hist+' j)<br>Total historique + pérenne : <b>'+c.tot+' j</b><br>Montant brut des jours payés : <b>'+eur(c.brut)+'</b><br>Épargnés hors plan de congés (information) : '+c.hp+' j'}
+function renderCET(){var f=function(k,l,d,st){return '<div><label>'+l+'</label><input type="number" min="0" step="'+(st||1)+'" data-ct="'+k+'" value="'+cv(k,d||0)+'"></div>'},h='';
+ h+='<div class="card"><b>CET historique</b><div class="n">Jours obtenus en début d’année (par type)</div><div class="g3" style="margin-top:8px">'+f('h0','CA')+f('h1','CAS')+f('h2','CRTT')+'</div></div>';
+ h+='<div class="card"><b>CET pérenne</b><div style="margin-top:8px">'+f('deb','Jours obtenus en début d’année (sur '+R('cetmax',60)+')')+'</div><div class="n" style="margin-top:10px">Épargnés hors plan de congés</div><div class="g3">'+f('hp0','CA')+f('hp1','CAS')+f('hp2','CRTT')+'</div><div class="n" style="margin-top:10px">Épargnés dans le plan de congés</div><div class="g3">'+f('pl0','CA')+f('pl1','CAS')+f('pl2','CRTT')+'</div><div class="n" style="margin-top:10px">Jours payés, par mois de paiement</div>'+cetLines()+'</div>';
+ h+='<div class="card"><b>Périodes prises '+S.year+' (plan de congés)</b>'+cetAutoHtml()+cetPrio()+'<div class="n" style="margin-top:12px">Autres périodes (saisie manuelle)</div>';
+ for(var i=0;i<6;i++)h+='<div class="g3" style="margin-top:8px"><div><label>Du</label><input type="date" data-ct="du'+i+'" value="'+cv('du'+i,'')+'"></div><div><label>Au</label><input type="date" data-ct="au'+i+'" value="'+cv('au'+i,'')+'"></div><div><label>Jours</label><input type="number" min="0" data-ct="j'+i+'" value="'+cv('j'+i,0)+'"></div></div>';
+ h+='<div class="n" style="margin-top:6px">Les jours se calculent à partir des dates (week-ends et fériés exclus) et restent modifiables.</div></div><div class="card"><b>Résultat</b><div class="res" id="cetr" style="line-height:1.7">'+cetText()+'</div></div>';
+ $('#cet').innerHTML=h}
+document.addEventListener('input',function(e){var t=e.target,k=t.dataset&&t.dataset.ct;if(!k)return;S.cet=S.cet||{};S.cet[k]=(t.type==='date'||t.type==='month')?t.value:+t.value;
+ var m=k.match(/^(du|au)(\d)$/);if(m){var i=m[2],n=wdays(S.cet['du'+i],S.cet['au'+i]);S.cet['j'+i]=n;var ji=document.querySelector('[data-ct=j'+i+']');if(ji)ji.value=n}
+ save();$('#cetr').innerHTML=cetText()});
+function cvm(rc,m){return Math.floor(rc*m+1e-9)}
+function hrUpd(){var j=R('jour',473),so=R('soj',486),t=(+($('#hr2h').value)||0)*60+(+($('#hr2m').value)||0);
+ 
+ var f=function(m){var n=Math.floor(t/m),dm=Math.floor(t/(m/2))/2;return '<b>'+String(dm).replace('.',',')+' j</b> de RC (soit '+n+' j + '+hm(t-n*m)+' restant)'};
+ $('#hr2r').innerHTML='HR/DP : '+f(j)+'<br>HR/SO : '+f(so)}
+function renderHR(){var j=R('jour',473),so=R('soj',486),t='';
+ for(var i=2;i<=120;i++){var rc=i/2;t+='<tr><td>'+String(rc).replace('.',',')+'</td><td>'+hm(cvm(rc,j))+'</td><td>'+hm(cvm(rc,so))+'</td></tr>'}
+ $('#hr').innerHTML='<div class="card"><b>Heures de récupération (HR) → jours de RC</b><div class="g" style="margin-top:8px"><div><label>HR : heures</label><input type="number" min="0" id="hr2h" value="0"></div><div><label>HR : minutes</label><input type="number" min="0" max="59" id="hr2m" value="0"></div></div><div class="res" id="hr2r" style="line-height:1.7"></div></div>'+
+ hrTable()+'<div class="n">1 jour = '+hm(j)+' en HR/DP et '+hm(so)+' en HR/SO (modifiable dans Réglages).</div>';hrUpd();hrTFill()}
+document.addEventListener('input',function(e){var i=e.target.id;if(i==='hr1'||i==='hr2h'||i==='hr2m')hrUpd()});
+function hrGC(y,mo){var g=0,c=0,nd=new Date(y,mo+1,0).getDate();for(var d=1;d<=nd;d++){var D=S.days[key(y,mo,d)];var v=hrDay(key(y,mo,d));if(v>0)g+=v;else c-=v}return {g:g,c:c+hrPaid(y,mo)}}
+function hrTable(){S.hr=S.hr||{};var y=S.year,h='<div class="card"><b>HR gagnées et consommées '+y+'</b><div class="n">Les HR du jour se saisissent dans la Gestion journalière : positives = gagnées, négatives (ex. -2:00) = consommées. Les HR payées du Suivi HR/RC comptent aussi comme consommées.</div><div style="margin-top:8px"><label>Référence : solde HR de l’année précédente (h:mm)</label><input type="text" data-hro="1" placeholder="'+hm(hrOpen(y,3))+'" value="'+String((S.hr.s||{})[y]||'').replace(/"/g,'')+'"></div></div>';
+ h+='<div class="card sc"><table><thead><tr><th>Mois</th><th>Gagnées</th><th>Consommées</th><th>Solde du mois</th><th>Total</th><th>Total en jours</th></tr></thead><tbody><tr><td>Report '+(y-1)+'</td><td></td><td></td><td></td><td id="hgR"></td><td id="hgRj"></td></tr>';
+ for(var mo=0;mo<12;mo++)h+='<tr><td>'+MOIS[mo]+'</td><td id="hgg'+mo+'"></td><td id="hgc'+mo+'"></td><td id="hgm'+mo+'"></td><td id="hgt'+mo+'"></td><td id="hgj'+mo+'"></td></tr>';
+ return h+'</tbody><tfoot><tr><td>Année '+y+'</td><td id="hgG"></td><td id="hgC"></td><td id="hgM"></td><td id="hgT"></td><td id="hgTj"></td></tr><tr><td>Équivalent en jours (1 j = '+hm(R('jour',473))+')</td><td id="hgGj"></td><td id="hgCj"></td><td id="hgMj"></td><td id="hgTj2"></td><td></td></tr></tfoot></table></div>'}
+function hrTFill(){var y=S.year,cum=hrOpen(y,3),G=0,C=0,s=function(id,v){var e=document.getElementById(id);if(e)e.innerHTML=v};var jr=R('jour',473),dd=function(m){return dj(m/jr)+' j'};s('hgR',hm(cum));s('hgRj',dd(cum));
+ for(var mo=0;mo<12;mo++){var r=hrGC(y,mo),m=r.g-r.c;cum+=m;G+=r.g;C+=r.c;s('hgg'+mo,r.g?hm(r.g):'');s('hgc'+mo,r.c?hm(r.c):'');s('hgm'+mo,(r.g||r.c)?hm(m):'');s('hgt'+mo,hm(cum));s('hgj'+mo,dd(cum))}
+ s('hgG',hm(G));s('hgC',hm(C));s('hgM',hm(G-C));s('hgT',hm(cum));s('hgGj',dd(G));s('hgCj',dd(C));s('hgMj',dd(G-C));s('hgTj',dd(cum));s('hgTj2',dd(cum))}
+document.addEventListener('input',function(e){var t=e.target;if(!t.dataset||!t.dataset.hro)return;S.hr=S.hr||{};S.hr.s=S.hr.s||{};S.hr.s[S.year]=t.value;save();hrTFill()});
+var PAYL=['Janv.','Févr.','Mars','Avril','Mai','Juin','Juil.','Août','Sept.','Oct.','Nov.','Déc.','Janv. N+1','Févr. N+1'];
+function dj(x){return String(Math.round(x*100)/100).replace('.',',')}
+function ijCount(y,mo){var n=0,nd=new Date(y,mo+1,0).getDate();for(var d=1;d<=nd;d++){var D=S.days[key(y,mo,d)];if(D&&D.ij)n++}return n}
+function ijRows(){var y=S.year;S.ijp=S.ijp||{};S.ijn=S.ijn||{};var P=S.ijp[y]||{},O=S.ijn[y]||{},rows=[];
+ for(var i=0;i<14;i++){var auto=i===0?ijCount(y-1,10):i===1?ijCount(y-1,11):ijCount(y,i-2),j=(i<2&&O[i]!=null&&O[i]!=='')?+O[i]:auto,b=RM('ijat',i<2?y-1:y,i<2?10+i:i-2),n=RM('ijatNet',i<2?y-1:y,i<2?10+i:i-2),pay=+P[i]||0,jp=b?pay/b:0;
+  rows.push({i:i,auto:auto,j:j,net:j*n,brut:j*b,pay:pay,rj:j-jp,rn:(j-jp)*n,rb:j*b-pay,eb:pay-j*b,ej:b?(pay-j*b)/b:0})}
+ return rows}
+function ijFill(){var rs=ijRows(),T=[0,0,0],Q=[0,0,0],s=function(id,v){var e=document.getElementById(id);if(e)e.innerHTML=v};
+ rs.forEach(function(r){s('ijn'+r.i,eur(r.net));s('ijb'+r.i,eur(r.brut));s('ijrj'+r.i,'<span class="'+(r.ej<-0.005?'bad':'')+'">'+dj(r.ej)+'</span>');s('ijrb'+r.i,'<span class="'+(r.eb<-0.005?'bad':'')+'">'+eur(r.eb)+'</span>');if(r.i>=2){T[0]+=r.j;T[1]+=r.net;T[2]+=r.brut}Q[0]+=r.rj;Q[1]+=r.rn;Q[2]+=r.rb});
+ s('ijTj',dj(T[0]));s('ijTn',eur(T[1]));s('ijTb',eur(T[2]));s('ijRj',dj(Q[0]));s('ijRn',eur(Q[1]));s('ijRb',eur(Q[2]));
+ var B=RM('ijat',S.year,11),ba=B*0.9825,a=ba*0.068,b=ba*0.024,c=ba*0.005,tot=a+b+c;
+ s('ijc','Brut : '+eur(B)+'<br>Base (98,25 %) : '+eur(ba)+'<br>CSG déductible 6,8 % : '+eur(a)+'<br>CSG non déductible 2,4 % : '+eur(b)+'<br>CRDS 0,5 % : '+eur(c)+'<br>Total cotisations : '+eur(tot)+'<br>IJAT nette calculée : <b>'+eur(B-tot)+'</b> (saisie : '+eur(RM('ijatNet',S.year,11))+')')}
+function renderIJ(){var y=S.year,B=R('ijat',46.42),N=R('ijatNet',42),O=(S.ijn&&S.ijn[y])||{},P=(S.ijp&&S.ijp[y])||{},
+ f=function(k,l,v,st){return '<div><label>'+l+'</label><input type="number" step="'+st+'" data-s="'+k+'" value="'+v+'"></div>'},h='';
+ h+='<div class="card"><b>IJAT '+y+'</b><div class="g" style="margin-top:8px">'+f('ijat','IJAT brute (€)',B,0.01)+f('ijatNet','IJAT nette (€)',N,0.01)+f('ijh','Durée avant IJAT (min)',R('ijh',720),1)+'</div><div class="n" style="margin-top:6px">Les jours d’IJAT viennent des jours cochés dans la Gestion journalière. Saisissez les montants versés en brut, dans le mois du versement. <b>Écart = brut payé − brut calculé</b> : un écart négatif (en rouge) correspond aux jours, et au montant, qu’il reste à percevoir.</div></div>';
+ h+='<div class="card sc"><table><thead><tr><th>Mois</th><th>Jours</th><th>Net</th><th>Brut</th><th>Payé en</th><th>Brut payé</th><th>Écart j</th><th>Écart brut</th></tr></thead><tbody>';
+ for(var i=0;i<14;i++){var lab=i===0?'Nov. '+(y-1):i===1?'Déc. '+(y-1):MOIS[i-2],r=ijRows()[i];
+  h+='<tr><td>'+lab+'</td><td>'+(i<2?'<input type="number" min="0" data-ijn="'+i+'" placeholder="'+r.auto+'" value="'+(O[i]==null?'':O[i])+'" style="width:64px">':dj(r.j))+'</td><td id="ijn'+i+'"></td><td id="ijb'+i+'"></td><td>'+PAYL[i]+'</td><td><input type="number" step="0.01" data-ip="'+i+'" value="'+(P[i]||'')+'" style="width:92px"></td><td id="ijrj'+i+'"></td><td id="ijrb'+i+'"></td></tr>'}
+ h+='</tbody></table></div><div class="card"><b>Total janvier à décembre '+y+'</b><div class="res" style="line-height:1.7">Jours : <b id="ijTj"></b> · Net : <b id="ijTn"></b> · Brut : <b id="ijTb"></b><br>Reste à percevoir (tous les mois) : <b id="ijRj"></b> j · <b id="ijRn"></b> net · <b id="ijRb"></b> brut</div></div>';
+ h+='<div class="card"><b>Calcul du net</b><div class="n">Article L136-1 du Code de la sécurité sociale : base = 98,25 % du brut.</div><div class="res" id="ijc" style="line-height:1.7"></div></div>';
+ $('#ij').innerHTML=h;ijFill()}
+document.addEventListener('input',function(e){var t=e.target;if(!t.closest||!t.closest('#ij'))return;S.ijp=S.ijp||{};S.ijn=S.ijn||{};var y=S.year;
+ if('ip' in t.dataset){(S.ijp[y]=S.ijp[y]||{})[t.dataset.ip]=+t.value;save()}
+ if('ijn' in t.dataset){(S.ijn[y]=S.ijn[y]||{})[t.dataset.ijn]=t.value;save()}
+ ijFill()});
+var ARC=['','CMO','CLM','CLD','CITIS'],arM=0;
+function arrStats(y){S.ar=S.ar||{};var t={CMO:0,CLM:0,CLD:0,CITIS:0},pm=[0,0,0,0,0,0,0,0,0,0,0,0];
+ for(var mo=0;mo<12;mo++){var nd=new Date(y,mo+1,0).getDate();for(var d=1;d<=nd;d++){var c=S.ar[key(y,mo,d)];if(c&&t[c]!=null){t[c]++;pm[mo]++}}}
+ return {t:t,pm:pm,mal:t.CMO+t.CLM+t.CLD+t.CITIS,cob:0}}
+function cobCF(n){return n>120?1+Math.floor((n-121)/30):0}
+function arrDed(y){var s=arrStats(y);return {rtt:Math.floor(s.mal/8)+Math.floor(s.cob/8),cf:Math.floor(s.mal/30)+cobCF(s.cob)}}
+function renderAR(){S.ar=S.ar||{};var y=S.year,m=arM,st=arrStats(y),d2=arrDed(y),h='<div class="card"><b>Arrêts '+y+'</b><div class="n">Touchez un jour pour changer : CMO → CLM → CLD → CITIS → vide. Tous les jours sont modifiables, week-ends compris.</div></div><div class="months">';
+ for(var i=0;i<12;i++)h+='<button data-am="'+i+'" class="'+(i===m?'on':'')+'">'+MOIS[i].slice(0,4)+'.<small>'+(st.pm[i]||'—')+'</small></button>';
+ h+='</div><div class="card"><div class="hd">'+MOIS[m]+' '+y+'</div><div class="cg">';
+ ['L','M','M','J','V','S','D'].forEach(function(x){h+='<b>'+x+'</b>'});
+ for(var p=(new Date(y,m,1).getDay()+6)%7;p>0;p--)h+='<i></i>';
+ var nd=new Date(y,m+1,0).getDate();
+ for(var d=1;d<=nd;d++){var k=key(y,m,d),c=S.ar[k]||'',wd=new Date(y,m,d).getDay();h+='<button data-a="'+k+'" class="'+(c?'v':(wd===0||wd===6)?'we':'')+'">'+d+'<small>'+c+'</small></button>'}
+ h+='</div></div>';
+ var tr=['CMO','CLM','CLD','CITIS'].map(function(c){return '<tr><td>'+c+'</td><td>'+st.t[c]+'</td></tr>'}).join('');
+ h+='<div class="card sc"><b>Jours de maladie</b><table><tbody>'+tr+'</tbody><tfoot><tr><td>Total</td><td>'+st.mal+'</td></tr></tfoot></table><div class="res" style="line-height:1.7">RTT à décompter (1 tous les 8 jours) : <b>'+Math.floor(st.mal/8)+'</b><br>CF à décompter (1 tous les 30 jours) : <b>'+Math.floor(st.mal/30)+'</b></div></div>';
+ 
+ h+='<div class="card"><b>Total à décompter : '+d2.rtt+' RTT et '+d2.cf+' CF</b><div class="n">Ces décomptes sont retirés de vos soldes dans l’onglet Congés. Si le solde de CF est insuffisant, le surplus se prend sur les RTT, puis sur les HR (RC).</div></div>';
+ $('#ar').innerHTML=h}
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.am!==undefined){arM=+b.dataset.am;renderAR()}
+ if(b.dataset.a){S.ar=S.ar||{};var cu=S.ar[b.dataset.a]||'',nx=ARC[(ARC.indexOf(cu)+1)%ARC.length];if(nx)S.ar[b.dataset.a]=nx;else delete S.ar[b.dataset.a];save();renderAR()}});
+function pHM(s){s=String(s||'').trim().toLowerCase().replace(',','.');if(!s)return 0;var m=s.match(/^([+-]?)\s*(\d+)\s*[:h]\s*(\d{0,2})$/);if(m)return (m[1]==='-'?-1:1)*(+m[2]*60+(+m[3]||0));m=s.match(/^([+-]?)\s*(\d+(?:\.\d+)?)$/);return m?(m[1]==='-'?-1:1)*Math.round(parseFloat(m[2])*60):0}
+function hrMonth(y,mo){var t=0,nd=new Date(y,mo+1,0).getDate();for(var d=1;d<=nd;d++){var D=S.days[key(y,mo,d)];t+=hrDay(key(y,mo,d))}return t}
+function hrPaid(y,mo){S.hr=S.hr||{};var p=(S.hr.p||{})[y];return p&&p[mo]?pHM(p[mo]):0}
+function hrOpen(y,dep){S.hr=S.hr||{};var o=(S.hr.s||{})[y];if(o!=null&&o!=='')return pHM(o);return dep>0?hrClose(y-1,dep-1):0}
+function hrClose(y,dep){var t=hrOpen(y,dep);for(var mo=0;mo<12;mo++)t+=hrMonth(y,mo)-hrPaid(y,mo);return t}
+function sv(k,d){var v=((S.hr||{}).sim||{})[k];return v==null?d:v}
+function hrFill(){var y=S.year,jr=R('jour',473),cum=hrOpen(y,3),s=function(id,v){var e=document.getElementById(id);if(e)e.innerHTML=v};
+ for(var mo=0;mo<12;mo++){var hm1=hrMonth(y,mo);cum+=hm1-hrPaid(y,mo);s('hsm'+mo,hm(hm1));s('hss'+mo,hm(cum));s('hsj'+mo,dj(cum/jr))}
+s('hsT','<b>HR disponibles :</b> '+hm(cum)+'<br><b>Équivalent :</b> '+dj(cum/jr)+' jours');
+ var tot=0,used=0;for(var i=1;i<=2;i++){var n=sv('n'+i,0),r=RM('hr'+i,y,sv('m',11));tot+=n*r;used+=n;s('hsx'+i,eur(n*r))}
+ s('hsX','Total brut : <b>'+eur(tot)+'</b><br>HR restantes après paiement : <b>'+hm(cum-Math.round(used*60))+'</b>')}
+function renderSHR(){S.hr=S.hr||{};var y=S.year,P=(S.hr.p||{})[y]||{},D=(S.hr.d||{})[y]||{},h='';
+ h+='<div class="card"><b>Suivi des HR '+y+'</b><div class="n">Les HR du mois viennent du champ « HR du jour » de la Gestion journalière. Sans saisie, le solde N-1 reprend le solde de fin de l’année précédente.</div><div style="margin-top:8px"><label>Solde N-1 (h:mm)</label><input type="text" data-hs="open" placeholder="'+hm(hrOpen(y,3))+'" value="'+((S.hr.s||{})[y]||'')+'"></div></div>';
+ h+='<div class="card sc"><table><thead><tr><th>Mois</th><th>HR</th><th>Date demande</th><th>HR payées</th><th>Solde</th><th>En jours</th></tr></thead><tbody>';
+ for(var mo=0;mo<12;mo++)h+='<tr><td>'+MOIS[mo]+'</td><td id="hsm'+mo+'"></td><td><input type="date" data-hs="d'+mo+'" value="'+(D[mo]||'')+'" style="width:140px"></td><td><input type="text" data-hs="p'+mo+'" value="'+(P[mo]||'')+'" style="width:80px"></td><td id="hss'+mo+'"></td><td id="hsj'+mo+'"></td></tr>';
+ h+='</tbody></table></div><div class="card"><div class="res" id="hsT"></div></div>';
+ var sim='';for(var i=1;i<=2;i++)sim+='<div class="g3" style="margin-top:8px"><div><label>Tranche '+i+' : heures</label><input type="number" step="0.01" data-hs="n'+i+'" value="'+sv('n'+i,0)+'"></div><div><label>Taux brut (€/h)</label><div style="padding:9px 0">'+eur(RM('hr'+i,S.year,sv('m',11)))+'</div></div><div><label>Montant</label><div id="hsx'+i+'" style="padding:9px 0"></div></div></div>';
+ h+='<div class="card"><b>Simulation de paiement des HR</b><div class="n">Heures payées par tranche, aux taux en vigueur le mois choisi (modifiables dans Réglages).</div>'+hrMsel()+sim+'<div class="res" id="hsX" style="margin-top:8px;line-height:1.7"></div></div>';
+ $('#shr').innerHTML=h;hrFill()}
+document.addEventListener('input',function(e){var t=e.target;if(!t.closest||!t.closest('#shr')||!t.dataset.hs)return;var k=t.dataset.hs,y=S.year;S.hr=S.hr||{};
+ if(k==='open'){S.hr.s=S.hr.s||{};S.hr.s[y]=t.value}
+ else if(/^p\d+$/.test(k)){S.hr.p=S.hr.p||{};(S.hr.p[y]=S.hr.p[y]||{})[k.slice(1)]=t.value}
+ else if(/^d\d+$/.test(k)){S.hr.d=S.hr.d||{};(S.hr.d[y]=S.hr.d[y]||{})[k.slice(1)]=t.value}
+ else{S.hr.sim=S.hr.sim||{};S.hr.sim[k]=+t.value}
+ save();if(k==='m')renderSHR();else hrFill()});
+var RTN=[['rate','Taux HS brut (€/h)'],['ijat','IJAT brute (€)'],['ijatNet','IJAT nette (€)'],['hr1','HR payées : taux 1 (€/h)'],['hr2','HR payées : taux 2 (€/h), à renseigner'],['cet','CET : montant brut par jour (€)']],DEFV={rate:15.21,ijat:46.42,ijatNet:42,hr1:15.21,hr2:'',cet:100};
+function RM(n,y,mo){var v=R(n,DEFV[n]),ym=y*12+mo,l=((S.rt||{})[n]||[]).filter(function(e){return e.m&&e.v!==''&&e.v!=null}).sort(function(a,b){return a.m<b.m?-1:a.m>b.m?1:0});l.forEach(function(e){if(+e.m.slice(0,4)*12+(+e.m.slice(5,7))-1<=ym)v=+e.v});return v===''?0:+v}
+function RK(n,k){return RM(n,+k.slice(0,4),+k.slice(5,7)-1)}
+function rtHTML(){S.rt=S.rt||{};var h='<div class="card"><b>Taux par mois</b><div class="n">Chaque taux s’applique à partir du mois indiqué, sans modifier les mois précédents. Avant le premier changement, c’est la valeur initiale qui s’applique.</div>';
+ RTN.forEach(function(r){var n=r[0],l=S.rt[n]||[];h+='<div style="margin-top:12px"><b style="font-size:14px">'+r[1]+'</b><div class="g" style="margin-top:4px"><div><label>Valeur initiale</label><input type="number" step="0.01" data-s="'+n+'" value="'+R(n,DEFV[n])+'"></div></div>';
+  l.forEach(function(e,i){h+='<div class="g3" style="margin-top:6px;grid-template-columns:1.4fr 1fr auto"><div><label>À partir de</label><input type="month" data-rt="'+n+':'+i+':m" value="'+(e.m||'')+'"></div><div><label>Valeur</label><input type="number" step="0.01" data-rt="'+n+':'+i+':v" value="'+(e.v==null?'':e.v)+'"></div><div style="align-self:end"><button class="p" data-rtd="'+n+':'+i+'" style="padding:9px 12px">✕</button></div></div>'});
+  h+='<button class="p" data-rta="'+n+'" style="margin-top:8px;padding:8px 12px;font-size:14px">+ Changer le taux</button></div>'});
+ return h+'</div>'}
+document.addEventListener('input',function(e){var t=e.target,k=t.dataset&&t.dataset.rt;if(!k)return;var p=k.split(':');S.rt=S.rt||{};var l=S.rt[p[0]]||[];if(l[+p[1]]){l[+p[1]][p[2]]=p[2]==='v'?(t.value===''?'':+t.value):t.value;save()}});
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.rt=S.rt||{};
+ if(b.dataset.rta){var n=b.dataset.rta;(S.rt[n]=S.rt[n]||[]).push({m:new Date().toISOString().slice(0,7),v:''});save();renderReg()}
+ if(b.dataset.rtd){var q=b.dataset.rtd.split(':');S.rt[q[0]].splice(+q[1],1);save();renderReg()}});
+function cetPay(){var j=0,b=0;for(var i=0;i<6;i++){var n=cv('cj'+i,0),m=cv('cm'+i,'');if(n){j+=n;b+=n*(m?RM('cet',+m.slice(0,4),+m.slice(5,7)-1):R('cet',100))}}return {j:j,b:b}}
+function cetLines(){var h='';for(var i=0;i<6;i++)h+='<div class="g" style="margin-top:6px"><div><label>Mois de paiement</label><input type="month" data-ct="cm'+i+'" value="'+cv('cm'+i,'')+'"></div><div><label>Jours payés</label><input type="number" min="0" data-ct="cj'+i+'" value="'+cv('cj'+i,0)+'"></div></div>';return h+'<div class="n" style="margin-top:6px">Chaque ligne utilise le montant par jour en vigueur le mois de paiement (Réglages, « Taux par mois »).</div>'}
+function hrMsel(){return '<div style="margin-top:8px"><label>Mois de paiement (taux en vigueur)</label><select data-hs="m" style="width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font-size:16px">'+MOIS.map(function(x,i){return '<option value="'+i+'"'+(sv('m',11)===i?' selected':'')+'>'+x+'</option>'}).join('')+'</select></div>'}
+var HAB=[['BATONS',3],['HKG36',1],['LBD',3],['COUGAR & grenades GM2L',3],['LMC',3],['GENL',3],['ASSD',3],['CONDOR',3],['TEST SPI4G',0],['Recentrage 4G',0],['SOC 1',0]],
+HABN={2:['Munitions : CTS (culot blanc), MDU (culot noir)','R122-5 du CPP : légitime défense','R413 du CPP : ordre de l’autorité légitime','MDU : utilisable de 3 à 25 m (50 m maximum)','Point visé / point touché : 25 m','Moins de 30 m : viser le nombril pour éviter la tête'],3:['GM2L uniquement au Cougar','DPR','Blanc = 100 m, noir = 50 m','GM2L interdite à la main'],5:['Arme de force intermédiaire','Grenade de désencerclement : expulsion de 18 galets en caoutchouc, sans lacrymogène','Doit être jetée au ras du sol','Sur ordre ou cadre de réaction'],6:['Arme de force intermédiaire','Grenade assourdissante, sans lacrymogène','Remplace la GM2L','Doit être lancée au ras du sol','Sur ordre ou cadre de réaction'],7:['Arme de force intermédiaire','Sans lacrymogène','Doit être lancée au ras du sol','Sur ordre ou cadre de réaction','Effet de souffle (blast)']};
+function hbEnd(i){var H=S.hab||{},d=(H.r||{})[i]||(H.h||{})[i];if(!d)return null;var n=(H.dur&&H.dur[i]!=null&&H.dur[i]!=='')?+H.dur[i]:HAB[i][1];if(!n)return null;var e=new Date(d+'T00:00');e.setFullYear(e.getFullYear()+n);return e}
+function hbDays(i){var e=hbEnd(i);if(!e)return null;var t=new Date();t.setHours(0,0,0,0);return Math.round((e-t)/864e5)}
+function hbFill(){var al='';for(var i=0;i<HAB.length;i++){var e=hbEnd(i),n=hbDays(i),el=document.getElementById('hbs'+i);
+ if(el)el.innerHTML=e?'<span class="'+(n<0?'bad':n<=90?'warn':'ok')+'">Fin de validité : '+e.toLocaleDateString('fr-FR')+' · '+(n<0?'expirée depuis '+(-n)+' j':n+' j restants')+'</span>':'<span class="n">Fin de validité : renseignez une date et une durée.</span>';
+ if(e&&n<=90)al+='<div class="'+(n<0?'bad':'warn')+'">'+HAB[i][0]+' : '+(n<0?'expirée':'expire dans '+n+' j')+'</div>'}
+ var a=document.getElementById('hba');if(a)a.innerHTML=al||'<div class="ok">Aucune habilitation expirée ou proche de l’échéance (90 jours).</div>'}
+function renderHB(){S.hab=S.hab||{};var H=S.hab,y=S.year,T=(H.tir||{})[y]||[],P=(H.tir||{})[y-1]||[],g=function(o,i){return (o&&o[i])||''},
+ fr=function(d){return d?new Date(d+'T00:00').toLocaleDateString('fr-FR'):'—'},h='<div class="card"><b>Habilitations et recyclages</b><div class="res" id="hba" style="line-height:1.6"></div></div>';
+ HAB.forEach(function(a,i){h+='<div class="card"><b>'+a[0]+'</b><div class="g3" style="margin-top:8px"><div><label>Durée (années)</label><input type="number" min="0" data-hb="dur:'+i+'" placeholder="'+a[1]+'" value="'+g(H.dur,i)+'"></div><div><label>Habilitation</label><input type="date" data-hb="h:'+i+'" value="'+g(H.h,i)+'"></div><div><label>Recyclage</label><input type="date" data-hb="r:'+i+'" value="'+g(H.r,i)+'"></div></div><div style="margin-top:8px"><label>FTSI / formateur</label><input type="text" data-hb="f:'+i+'" value="'+g(H.f,i).replace(/"/g,'&quot;')+'"></div><div class="res" id="hbs'+i+'"></div>'+
+  (HABN[i]?'<details style="margin-top:8px"><summary class="n">Rappels</summary><ul class="n">'+HABN[i].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></details>':'')+'</div>'});
+ h+='<div class="card"><b>Tir PA '+y+'</b>';
+ [[y-1,P],[y,T]].forEach(function(z){h+='<div style="margin-top:12px"><b style="font-size:14px">'+(z[0]===y?'N':'N-1')+' · '+z[0]+'</b>';['1re','2e','3e'].forEach(function(l,i){var o=z[1][i]||{};h+='<div class="g" style="margin-top:6px"><div><label>'+l+' séance : date</label><input type="date" data-hb="t:'+i+':d:'+z[0]+'" value="'+(o.d||'')+'"></div><div><label>FTSI</label><input type="text" data-hb="t:'+i+':f:'+z[0]+'" value="'+String(o.f||'').replace(/"/g,'&quot;')+'"></div></div>'});h+='</div>'});
+ h+='</div><div class="card"><b>Caméra piéton</b><div class="g" style="margin-top:8px"><div><label>Date</label><input type="date" data-hb="c:d" value="'+((H.c||{}).d||'')+'"></div><div><label>Formateur</label><input type="text" data-hb="c:f" value="'+((H.c||{}).f||'').replace(/"/g,'&quot;')+'"></div></div></div>';
+ $('#hb').innerHTML=h;hbFill()}
+document.addEventListener('input',function(e){var t=e.target,k=t.dataset&&t.dataset.hb;if(!k)return;var p=k.split(':'),H=(S.hab=S.hab||{}),y=S.year;
+ if(p[0]==='t'){H.tir=H.tir||{};var yy=p[3]?+p[3]:y;var T=(H.tir[yy]=H.tir[yy]||[]);T[+p[1]]=T[+p[1]]||{};T[+p[1]][p[2]]=t.value}
+ else if(p[0]==='c'){H.c=H.c||{};H.c[p[1]]=t.value}
+ else{H[p[0]]=H[p[0]]||{};H[p[0]][p[1]]=t.value}
+ save();hbFill()});
+function clk(m){m=((m%1440)+1440)%1440;return pad(Math.floor(m/60))+'h'+pad(m%60)}
+function rlv(g,k,d){var o=((S.rel||{})[g]||{})[k];return o==null||o===''?d:o}
+function rlt(g,k){var v=rlv(g,k,'');return v===''?null:tm(v)}
+function rlCalc(g){var d=(S.rel||{}).date||new Date().toISOString().slice(0,10),rate=RK('rate',d),ijat=RK('ijat',d),sat=R('jour',473),ij=rlv(g,'ij',false)?ijat:0,m=+rlv(g,'m',60)||0,fin=rlt(g,'fin'),o='',s=rlt(g,'s'),L=function(a,b){return a+' : <b>'+b+'</b><br>'};
+ if(g==='a'){var e=rlt('a','e');if(s==null||e==null)return 'Renseignez la prise de service et la fin de service sur le terrain.';
+  if(e<s)e+=1440;var dmj=S.set.base,des=Math.min(+rlv('a','des',20)||0,20),vac=e-s-m,hs=Math.max(0,vac-dmj),hsE=hs/60*rate,dep=rlt('a','dep'),rd=rlt('a','rd'),rel=(rd!=null&&fin!=null)?Math.max(0,(fin<rd?fin+1440:fin)-rd+des):0,sg=vac>=dmj?sat:0;
+  o=L('Temps de vacation',hm(vac))+L('Heures sup. à partir de',clk(s+dmj))+L('HS effectuées',hm(hs)+' ('+eur(hsE)+')')+(dep!=null?L('IJAT obtenue à partir de',clk(dep+R('ijh',720))):'')+L('Temps de relève en HR',hm(rel))+L('HR du samedi',hm(sg)+(sg?'':' (DMJ non atteinte)'))+L('Total HR',hm(sg+rel))+L('Gains du jour',eur(hsE+ij));return o}
+ var arr=rlt('b','arr'),dep2=rlt('b','dep'),db=rlt('b','db'),tr=(s!=null&&arr!=null)?Math.max(0,arr-s):0,hs2=(db!=null&&fin!=null)?Math.max(0,(fin<db?fin+1440:fin)-db-m):0,hsE2=hs2/60*rate;
+ return L('Temps de trajet en HR',hm(tr))+L('HS effectuées',hm(hs2)+' ('+eur(hsE2)+')')+(dep2!=null?L('IJAT obtenue à partir de',clk(dep2+R('ijh',720))):'')+L('HR du samedi',hm(sat))+L('Total HR (samedi + trajet)',hm(sat+tr))+L('Gains du jour',eur(hsE2+ij))}
+function rlFill(){var a=document.getElementById('rla'),b=document.getElementById('rlb');if(a)a.innerHTML=rlCalc('a');if(b)b.innerHTML=rlCalc('b')}
+function renderRL(){S.rel=S.rel||{};var fi=function(g,k,l,t,ph){var v=rlv(g,k,'');return '<div><label>'+l+'</label><input type="'+(t||'time')+'" data-rl="'+g+':'+k+'" value="'+v+'"'+(ph!=null?' placeholder="'+ph+'" inputmode="numeric"':'')+'></div>'},
+ ck=function(g){return '<div class="row"><input type="checkbox" data-rl="'+g+':ij"'+(rlv(g,'ij',false)?' checked':'')+'><span>IJAT obtenue</span></div>'},h='';
+ h+='<div class="card"><b>Relèves du samedi</b><div class="n">Gestion de la relève du samedi (NS 156/D/2021). Le taux HS et l’IJAT sont ceux en vigueur à la date choisie.</div><div style="margin-top:8px"><label>Date du samedi</label><input type="date" data-rl="date" value="'+((S.rel||{}).date||'')+'"></div></div>';
+ h+='<div class="card"><b>Fonctionnaire relevé (avec service)</b><div class="n">Il doit la DMJ (7h48). Au-delà de la DMJ pendant le service, ce sont des HS. Le temps de relève est en HR (20 min maximum pour la désinstallation). Le samedi se marque en HR (+7h53) si la DMJ est atteinte.</div><div class="g" style="margin-top:8px">'+fi('a','dep','Heure de départ en DP')+fi('a','s','Prise de service')+fi('a','e','Fin de service sur le terrain')+fi('a','m','Décompte repas (min)','number','60')+fi('a','des','Désinstallation (min, 20 max)','number','20')+fi('a','rd','Heure de départ de la relève')+fi('a','fin','Fin de service')+'</div>'+ck('a')+'<div class="res" id="rla" style="line-height:1.7;margin-top:8px"></div></div>';
+ h+='<div class="card"><b>Fonctionnaire relevant (qui monte en relève)</b><div class="n">Il ne doit pas la DMJ. Le temps de trajet est en HR, le temps de service en HS, et le samedi se marque en HR (+7h53). En semaine, la DMJ est due et les dépassements sont en HS.</div><div class="g" style="margin-top:8px">'+fi('b','s','Prise de service')+fi('b','dep','Heure de départ')+fi('b','arr','Heure d’arrivée en DP')+fi('b','m','Décompte repas (min)','number','60')+fi('b','db','Arrivée début de vacation')+fi('b','fin','Fin de service')+'</div>'+ck('b')+'<div class="res" id="rlb" style="line-height:1.7;margin-top:8px"></div></div>';
+ $('#rl').innerHTML=h;rlFill()}
+document.addEventListener('input',function(e){var t=e.target,k=t.dataset&&t.dataset.rl;if(!k)return;S.rel=S.rel||{};if(k==='date')S.rel.date=t.value;else{var p=k.split(':');(S.rel[p[0]]=S.rel[p[0]]||{})[p[1]]=t.type==='checkbox'?t.checked:t.value}save();rlFill()});
+var COL={CA:'#22a05a',CAS:'#22a05a',CF:'#22a05a',CRTT:'#22a05a',CAM:'#22a05a',CAR:'#22a05a',Form:'#f59e0b',PRU:'#f59e0b',JET:'#f59e0b',DP:'#ef6b6b',DN:'#2563eb',N:'#2563eb',RC:'#2563eb',PDJ:'#7c3aed',PDN:'#7c3aed',CET:'#db2777',AEA:'#0d9488',SO:'#0d9488',ROC:'#0d9488',CMO:'#c0392b',CLM:'#a93226',CLD:'#922b21',CGM:'#7b241c',CITIS:'#b9770e',COB:'#6b7280'},CAB={CRTT:'RTT',CITIS:'CIT'};
+function sh(m){return (m<0?'-':'')+Math.floor(Math.abs(m)/60)+':'+pad(Math.abs(m)%60)}
+function anData(y){S.cp=S.cp||{};S.ar=S.ar||{};var out=[],cum=hrOpen(y,3),cH=0,cI=0;
+ for(var mo=0;mo<12;mo++){var nd=new Date(y,mo+1,0).getDate(),o={hr:0,hs:0,ij:0,cg:0,ar:0,dp:0,sg:0,ca:0,sga:false};
+  for(var d=1;d<=nd;d++){var k=key(y,mo,d),D=S.days[k]||{},r=calc(D,k);o.hr+=hrDay(k);if(r)o.hs+=r.hs;if(D.ij)o.ij++;if(S.cp[k])o.cg++;if(S.ar[k])o.ar++;if(D.dp)o.dp++;if(D.sg){o.sg+=pHM(D.sg);o.sga=true}if(S.cp[k]==='CA')o.ca++}
+  o.rep=cum;o.paid=hrPaid(y,mo);o.solde=cum+o.hr-o.paid;cum=o.solde;cH+=o.hs;cI+=o.ij;o.cumHS=cH;o.cumIJ=cI;out.push(o)}return out}
+function sgMan(y,mo){var v=(S.sgTot||{})[y+'-'+mo];return v!=null&&v!==''}
+function sgV(y,mo,o){return sgMan(y,mo)?String(S.sgTot[y+'-'+mo]).replace(/"/g,''):(o.sga?sh(o.sg):'')}
+function anHead(o,mo,y){return 'Report HR '+sh(o.rep)+' · HR '+sh(o.hr)+' · solde HR '+sh(o.solde)+' · HS '+hm(o.hs)+' · IJAT '+o.ij+' · CA '+o.ca+' <span id="sgs'+mo+'">'+sgTxt(y,mo)+'</span>'}
+function anRefresh(){var y=S.year,A=anData(y),s=function(id,v,t){var e=document.getElementById(id);if(e){e.textContent=v;if(t!=null)e.title=t}};
+ A.forEach(function(o,mo){var e=document.getElementById('anh'+mo);if(e)e.innerHTML=anHead(o,mo,y);
+  s('atc'+mo,o.cg||'');s('ata'+mo,o.ar||'');s('atd'+mo,o.dp||'');s('ath'+mo,sh(o.hr));s('ash'+mo,sh(o.solde),'Report '+sh(o.rep)+' + HR du mois '+sh(o.hr)+(o.paid?' − HR payées '+sh(o.paid):''));s('ati'+mo,o.ij||'');s('asi'+mo,o.cumIJ||'');s('ats'+mo,o.hs?sh(o.hs):'');s('ass'+mo,o.cumHS?sh(o.cumHS):'');var g=document.getElementById('atg'+mo);if(g){var mt=(S.sgTot||{})[y+'-'+mo],man=mt!=null&&mt!=='';if(document.activeElement!==g)g.value=man?mt:(o.sga?sh(o.sg):'');g.style.color=man?'var(--ac)':'';g.title=man?'Total saisi manuellement (vider la case pour revenir à la somme des jours)':''}})}
+function renderAN(){S.cp=S.cp||{};S.ar=S.ar||{};var y=S.year,H=holidays(y),n0=new Date(),tk=key(n0.getFullYear(),n0.getMonth(),n0.getDate()),A=anData(y),
+ h='<div class="card"><b>Vue annuelle '+y+'</b><div class="n">Touchez une date pour ouvrir ce mois dans la Gestion journalière. Les lignes HR, IJAT, HS et HS/RC SG se modifient directement dans le tableau. Les colonnes Total et Solde se trouvent en bout de tableau (faites défiler vers la droite).</div><div class="n" style="margin-top:6px"><span style="color:#22a05a">■</span> CA, CF, RTT, CAS, CAM, CAR <span style="color:#ef6b6b">■</span> DP <span style="color:#f59e0b">■</span> Form, PRU, JET <span style="color:#2563eb">■</span> DN, N, RC <span style="color:#7c3aed">■</span> PDJ, PDN <span style="color:#db2777">■</span> CET <span style="color:#0d9488">■</span> AEA, SO, ROC <span style="color:#c0392b">■</span> arrêts</div></div>';
+ for(var mo=0;mo<12;mo++){var o=A[mo],nd=new Date(y,mo+1,0).getDate(),hd='',dt='',cg='',ar='',dp='',hr='',ij='',hs='',vsr='',sg='',pos='';
+  for(var d=1;d<=nd;d++){var k=key(y,mo,d),wd=new Date(y,mo,d).getDay(),cl=H[k]?'fe':(wd===0||wd===6)?'we':'',td=k===tk?' td':'',D=S.days[k]||{},r=calc(D,k),c1=S.cp[k],c2=S.ar[k],hv=hrDay(k),pp=posOf(k);
+   hd+='<td class="'+cl+td+'">'+'DLMMJVS'[wd]+'</td>';dt+='<td class="'+cl+td+'" data-an="'+mo+'" style="cursor:pointer">'+d+'</td>';
+   cg+=c1?'<td class="cc" style="background:'+COL[c1]+'">'+(CAB[c1]||c1)+'</td>':'<td class="'+cl+'"></td>';
+   ar+=c2?'<td class="cc" style="background:'+COL[c2]+'">'+(CAB[c2]||c2)+'</td>':'<td class="'+cl+'"></td>';
+   dp+='<td class="'+cl+'">'+(D.dp?'•':'')+'</td>';
+   pos+='<td class="'+cl+'"'+(pp?' title="'+pp.replace(/"/g,'')+'"':'')+'>'+(pp?pp.replace(/</g,'').slice(0,4):'')+'</td>';
+   hr+='<td class="'+cl+'"><input class="sgi" type="text" data-ah="'+k+'" value="'+(hv?sh(hv):'')+'"></td>';
+   ij+='<td class="'+cl+'"><input class="sgi" type="text" data-ai="'+k+'" value="'+(D.ij?'1':'')+'" style="width:26px"></td>';
+   hs+='<td class="'+cl+'"><input class="sgi" type="text" data-as="'+k+'" value="'+(r&&r.hs?sh(r.hs):'')+'"></td>';
+   var vn=vsDay(k),dd=D.sg&&pHM(D.sg)!==(r?r.hs:0);vsr+='<td class="'+cl+(vn?' vs':'')+'" title="'+vn+'"></td>';sg+='<td class="'+cl+(dd?' df':'')+'"><input class="sgi" type="text" data-sg="'+k+'" value="'+(D.sg||'').replace(/"/g,'')+'"></td>'}
+  var T=function(id,v,t){return '<td class="tt" id="'+id+mo+'"'+(t?' title="'+t+'"':'')+'>'+v+'</td>'},E='<td class="tt"></td>';
+  h+='<div class="card sc" id="anm'+mo+'"><div class="hd" style="margin-bottom:6px">'+MOIS[mo]+'<span id="anh'+mo+'">'+anHead(o,mo,y)+'</span></div><table class="an"><tbody><tr><td>Vac. sc.</td>'+vsr+E+E+'</tr><tr><td>Jours</td>'+hd+'<td class="tt">Total</td><td class="tt">Solde</td></tr><tr><td>Dates</td>'+dt+E+E+'</tr><tr><td>Congés</td>'+cg+T('atc',o.cg||'')+E+'</tr><tr><td>Arrêts</td>'+ar+T('ata',o.ar||'')+E+'</tr><tr><td>Déplac.</td>'+dp+T('atd',o.dp||'')+E+'</tr><tr><td>Position</td>'+pos+E+E+'</tr><tr><td>HR</td>'+hr+T('ath',sh(o.hr))+T('ash',sh(o.solde),'Report '+sh(o.rep)+' + HR du mois '+sh(o.hr)+(o.paid?' − HR payées '+sh(o.paid):''))+'</tr><tr><td>IJAT</td>'+ij+T('ati',o.ij||'')+T('asi',o.cumIJ||'')+'</tr><tr><td>HS</td>'+hs+T('ats',o.hs?sh(o.hs):'')+T('ass',o.cumHS?sh(o.cumHS):'')+'</tr><tr><td>HS/RC SG</td>'+sg+'<td class="tt"><input class="sgi" type="text" id="atg'+mo+'" data-sgt="'+y+'-'+mo+'" value="'+sgV(y,mo,o)+'" style="width:48px;font-weight:700'+(sgMan(y,mo)?';color:var(--ac)':'')+'"'+(sgMan(y,mo)?' title="Total saisi manuellement (vider la case pour revenir à la somme des jours)"':'')+'></td>'+E+'</tr></tbody></table></div>'}
+ $('#an').innerHTML=h}
+document.addEventListener('input',function(e){var t=e.target,ds=t.dataset;if(!ds||!(ds.ah||ds.ai||ds.as))return;var k=ds.ah||ds.ai||ds.as,D=(S.days[k]=S.days[k]||{}),v=t.value.trim();
+ if(ds.ah){if(v==='')delete D.hr;else D.hr=v;delete D.ha;delete D.cpA;delete D.rcA}else if(ds.ai){D.ij=(v!==''&&v!=='0')}else if(ds.as){if(v==='')delete D.hso;else D.hso=v}
+ save();anRefresh()});
+document.addEventListener('input',function(e){var t=e.target,k=t.dataset&&t.dataset.sgt;if(!k)return;S.sgTot=S.sgTot||{};var v=t.value.trim();if(v==='')delete S.sgTot[k];else S.sgTot[k]=v;save();var y=+k.slice(0,4),mo=+k.slice(5),s=document.getElementById('sgs'+mo);if(s)s.innerHTML=sgTxt(y,mo);t.style.color=v?'var(--ac)':''});
+document.addEventListener('focusout',function(e){var t=e.target;if(t.dataset&&t.dataset.sgt)anRefresh()});
+document.addEventListener('click',function(e){var c=e.target.closest('[data-an]');if(c){S.month=+c.dataset.an;save();document.querySelector('[data-t="cal"]').click()}});
+var VS=[['Toussaint','*','2025-10-18','2025-11-03'],['Noël','*','2025-12-20','2026-01-05'],['Hiver','A','2026-02-07','2026-02-23'],['Hiver','B','2026-02-14','2026-03-02'],['Hiver','C','2026-02-21','2026-03-09'],['Printemps','A','2026-04-04','2026-04-20'],['Printemps','B','2026-04-11','2026-04-27'],['Printemps','C','2026-04-18','2026-05-04'],['Été','*','2026-07-04','2026-09-01'],
+['Toussaint','*','2026-10-17','2026-11-02'],['Noël','*','2026-12-19','2027-01-04'],['Hiver','A','2027-02-13','2027-03-01'],['Hiver','B','2027-02-20','2027-03-08'],['Hiver','C','2027-02-06','2027-02-22'],['Printemps','A','2027-04-10','2027-04-26'],['Printemps','B','2027-04-17','2027-05-03'],['Printemps','C','2027-04-03','2027-04-19'],['Été','*','2027-07-03','2027-09-02'],
+['Toussaint','*','2027-10-23','2027-11-08'],['Noël','*','2027-12-18','2028-01-03'],['Hiver','A','2028-02-19','2028-03-06'],['Hiver','B','2028-02-05','2028-02-21'],['Hiver','C','2028-02-12','2028-02-28'],['Printemps','A','2028-04-22','2028-05-09'],['Printemps','B','2028-04-08','2028-04-24'],['Printemps','C','2028-04-15','2028-05-02'],['Été','*','2028-07-04','2028-09-01']];
+function vsDay(k){var z=S.zone;if(!z)return '';for(var i=0;i<VS.length;i++){var v=VS[i];if((v[1]==='*'||v[1]===z)&&k>=v[2]&&k<v[3])return v[0]}return ''}
+function vsFr(s){return new Date(s+'T00:00').toLocaleDateString('fr-FR')}
+function vsBefore(s){var d=new Date(s+'T00:00');d.setDate(d.getDate()-1);return key(d.getFullYear(),d.getMonth(),d.getDate())}
+function vsCard(y){var z=S.zone,h='<div class="card"><b>Vacances scolaires '+y+(z?' · zone '+z:'')+'</b>';if(!z)return h+'<div class="n">Choisissez votre zone dans l’onglet Gestion journalière.</div></div>';
+ var l=VS.filter(function(v){return (v[1]==='*'||v[1]===z)&&v[2]<=y+'-12-31'&&v[3]>y+'-01-01'});
+ if(!l.length)return h+'<div class="n">Dates non disponibles pour cette année (calendriers officiels 2025-2026 à 2027-2028 intégrés).</div></div>';
+ return h+'<div class="res" style="line-height:1.7">'+l.map(function(v){return v[0]+' : du '+vsFr(v[2])+' au '+vsFr(vsBefore(v[3]))}).join('<br>')+'</div><div class="n" style="margin-top:6px">Les jours concernés sont en jaune clair dans la grille.</div></div>'}
+function sgTxt(y,mo){var nd=new Date(y,mo+1,0).getDate(),ours=0,sgm=0,any=false;for(var d=1;d<=nd;d++){var k=key(y,mo,d),D=S.days[k],r=calc(D,k);if(r)ours+=r.hs;if(D&&D.sg){any=true;sgm+=pHM(D.sg)}}var mt0=(S.sgTot||{})[y+'-'+mo];if(mt0!=null&&mt0!==''){any=true;sgm=pHM(mt0)}
+ return any?' · SG '+hm(sgm)+' · écart <span class="'+(sgm===ours?'ok':'bad')+'">'+(sgm===ours?'aucun':hm(sgm-ours))+'</span>':''}
+document.addEventListener('input',function(e){var t=e.target,k=t.dataset&&t.dataset.sg;if(!k)return;var D=(S.days[k]=S.days[k]||{});D.sg=t.value;save();var r=calc(D,k),df=t.value&&pHM(t.value)!==(r?r.hs:0);t.parentNode.classList.toggle('df',!!df);var mo=+k.slice(5,7)-1,s=document.getElementById('sgs'+mo);if(s)s.innerHTML=sgTxt(+k.slice(0,4),mo);anRefresh()});
+document.addEventListener('change',function(e){if(e.target.id==='zn'){S.zone=e.target.value;save();renderCal()}});
+function cetAuto(y){S.cp=S.cp||{};var H=holidays(y),per=[],cur=null;
+ for(var mo=0;mo<12;mo++){var nd=new Date(y,mo+1,0).getDate();for(var d=1;d<=nd;d++){var k=key(y,mo,d),wd=new Date(y,mo,d).getDay(),wk=wd===0||wd===6,c=S.cp[k];
+  if(c==='CET'&&!wk){if(!cur){cur={du:k,au:k,j:0};per.push(cur)}cur.au=k;cur.j++}
+  else if(!wk&&!(H[k]&&!c))cur=null}}
+ return per}
+function cetAutoHtml(){var l=cetAuto(S.year);if(!l.length)return '<div class="n" style="margin-top:6px">Aucun CET posé dans l’onglet Congés pour '+S.year+'.</div>';
+ return l.map(function(p){return '<div class="g3" style="margin-top:8px"><div><label>Du</label><div>'+vsFr(p.du)+'</div></div><div><label>Au</label><div>'+vsFr(p.au)+'</div></div><div><label>Jours</label><div><b>'+p.j+'</b></div></div></div>'}).join('')}
+function cetRow(){var c=cetCalc();return '<tr><td>CET</td><td>'+(c.solde+c.hist)+'</td><td>'+c.pris+'</td><td class="'+(c.tot<0?'bad':'')+'">'+c.tot+'</td></tr>'}
+function cetPrio(){return '<div style="margin-top:10px"><label>Jours pris déduits en priorité du compte</label><select data-ct="prio" style="width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font-size:16px"><option value="0"'+(cv('prio',0)===0?' selected':'')+'>Pérenne</option><option value="1"'+(cv('prio',0)===1?' selected':'')+'>Historique</option></select></div>'}
+var NETF=1-0.9825*0.068;
+function netRatio(){var a=R('rate',15.21),n=+S.set.rateNet;return (n>0&&a>0)?n/a:NETF}
+function xsSetRate(i,val){var y=S.year,yy=i<2?y-1:y,mm=i<2?10+i:i-2,mk=yy+'-'+pad(mm+1);S.rt=S.rt||{};var l=S.rt.rate=S.rt.rate||[],ix=-1;l.forEach(function(e,k){if(e.m===mk)ix=k});
+ if(val===''||isNaN(+val)){if(ix>=0)l.splice(ix,1)}else if(ix>=0)l[ix].v=+val;else l.push({m:mk,v:+val})}
+function xsRateCard(){var b=R('rate',15.21);return '<div class="card"><b>Taux de l’heure supplémentaire</b><div class="g" style="margin-top:8px"><div><label>Taux brut (€/h)</label><input type="number" step="0.01" data-xs="rb" value="'+b+'"></div><div><label>Taux net (€/h)</label><input type="number" step="0.01" id="xsnp" data-xs="rn" placeholder="'+(b*netRatio()).toFixed(2)+'" value="'+(S.set.rateNet||'')+'"></div></div><div class="n" style="margin-top:6px">Taux de départ. Sans taux net saisi, il est estimé après CSG et CRDS. Pour changer le taux brut à partir d’un mois, modifiez-le dans la colonne « Taux brut » du tableau : les mois précédents ne bougent pas.</div></div>'}
+function hsMin(y,mo){var t=0,nd=new Date(y,mo+1,0).getDate();for(var d=1;d<=nd;d++){var k=key(y,mo,d),r=calc(S.days[k],k);if(r)t+=r.hs}return t}
+function xsRows(){var y=S.year;S.hsn=S.hsn||{};S.hsp=S.hsp||{};S.hsk=S.hsk||{};var O=S.hsn[y]||{},P=S.hsp[y]||{},carry=pHM(S.hsk[y]||''),rows=[];
+ for(var i=0;i<14;i++){var yy=i<2?y-1:y,mm=i<2?10+i:i-2,auto=hsMin(yy,mm),m=(i<2&&O[i]!=null&&O[i]!=='')?pHM(O[i]):auto,cin=carry,tot=m+carry,hrs=Math.floor(tot/60),out=tot-hrs*60,rate=RM('rate',yy,mm),brut=hrs*rate,pay=+P[i]||0;
+  rows.push({i:i,cin:cin,tot:tot,auto:auto,m:m,hrs:hrs,out:out,rate:rate,brut:brut,net:brut*netRatio(),pay:pay,reste:brut-pay});carry=out}
+ return rows}
+function xsFill(){var rs=xsRows(),T=[0,0,0,0],rt=0,s=function(id,v){var e=document.getElementById(id);if(e)e.innerHTML=v};var np=document.getElementById('xsnp');if(np)np.placeholder=(R('rate',15.21)*netRatio()).toFixed(2);
+ rs.forEach(function(r){var ei=document.getElementById('xst'+r.i);if(ei&&document.activeElement!==ei)ei.value=r.rate;s('xsi'+r.i,r.cin?r.cin+' min':'');s('xsy'+r.i,hm(r.tot));s('xsb'+r.i,r.hrs+' h');s('xsc'+r.i,r.out?r.out+' min':'');s('xsd'+r.i,eur(r.brut));s('xse'+r.i,eur(r.net));s('xsr'+r.i,eur(r.reste));rt+=r.reste;if(r.i>=2){T[0]+=r.m;T[1]+=r.hrs;T[2]+=r.brut;T[3]+=r.net}});
+ s('xsT','HS de janvier à décembre : <b>'+hm(T[0])+'</b> · à payer : <b>'+T[1]+' h</b><br>Gain brut : <b>'+eur(T[2])+'</b> · Gain net estimé : <b>'+eur(T[3])+'</b><br>Reste à percevoir (brut, tous les mois) : <b>'+eur(rt)+'</b>')}
+function renderXS(){var y=S.year,O=(S.hsn||{})[y]||{},P=(S.hsp||{})[y]||{},rs=xsRows(),
+ h='<div class="card"><b>Suivi des HS '+y+'</b><div class="n">Les HS viennent de la Gestion journalière. Seules les heures entières sont payées, deux mois plus tard (colonne « Payé en »). Les minutes restantes sont reportées sur le mois suivant (colonne « Report suivant », puis « Report reçu » le mois d’après). Net estimé : brut moins 6,8 % de CSG calculés sur 98,25 % du brut, comme dans votre feuille « Gestion HS ».</div><div style="margin-top:8px"><label>Minutes reportées d’octobre N-1 (h:mm)</label><input type="text" data-xs="k" value="'+String((S.hsk||{})[y]||'').replace(/"/g,'')+'"></div></div>';
+ h+=xsRateCard();h+='<div class="card sc"><table><thead><tr><th>Mois</th><th>Taux brut</th><th>HS du mois</th><th>Report reçu</th><th>HS + report</th><th>À payer (heures entières)</th><th>Report suivant</th><th>Brut</th><th>Net</th><th>Payé en</th><th>Brut versé</th><th>Reste</th></tr></thead><tbody>';
+ rs.forEach(function(r){var i=r.i,lab=i===0?'Nov. '+(y-1):i===1?'Déc. '+(y-1):MOIS[i-2];
+  h+='<tr><td>'+lab+'</td><td><input type="number" step="0.01" id="xst'+i+'" data-xs="tr:'+i+'" value="'+r.rate+'" style="width:72px"></td><td>'+(i<2?'<input type="text" data-xs="v:'+i+'" placeholder="'+hm(r.auto)+'" value="'+String(O[i]==null?'':O[i]).replace(/"/g,'')+'" style="width:70px">':hm(r.m))+'</td><td id="xsi'+i+'"></td><td id="xsy'+i+'"></td><td id="xsb'+i+'"></td><td id="xsc'+i+'"></td><td id="xsd'+i+'"></td><td id="xse'+i+'"></td><td>'+PAYL[i]+'</td><td><input type="number" step="0.01" data-xs="p:'+i+'" value="'+(P[i]||'')+'" style="width:92px"></td><td id="xsr'+i+'"></td></tr>'});
+ h+='</tbody></table></div><div class="card"><b>Total '+y+'</b><div class="res" id="xsT" style="line-height:1.7"></div></div>';
+ $('#xs').innerHTML=h;xsFill()}
+document.addEventListener('input',function(e){var t=e.target,k=t.dataset&&t.dataset.xs;if(!k)return;var y=S.year,p=k.split(':');S.hsn=S.hsn||{};S.hsp=S.hsp||{};S.hsk=S.hsk||{};
+ if(p[0]==='rb')S.set.rate=+t.value;else if(p[0]==='rn')S.set.rateNet=+t.value||0;else if(p[0]==='tr')xsSetRate(+p[1],t.value);else if(p[0]==='k')S.hsk[y]=t.value;else if(p[0]==='v')(S.hsn[y]=S.hsn[y]||{})[p[1]]=t.value;else if(p[0]==='p')(S.hsp[y]=S.hsp[y]||{})[p[1]]=+t.value;
+ save();xsFill()});
+function hrFill(){var y=S.year,jr=R('jour',473),cum=hrOpen(y,3),G=0,C=0,P=0,dd=function(m){return dj(m/jr)+' j'},s=function(id,v){var e=document.getElementById(id);if(e)e.innerHTML=v};
+ s('mR',hm(cum));s('mRj',dd(cum));
+ for(var mo=0;mo<12;mo++){var g=0,c=0,nd=new Date(y,mo+1,0).getDate();for(var d=1;d<=nd;d++){var D=S.days[key(y,mo,d)];var v=hrDay(key(y,mo,d));if(v>0)g+=v;else c-=v}
+  var p=hrPaid(y,mo),m=g-c-p;cum+=m;G+=g;C+=c;P+=p;s('mg'+mo,g?hm(g):'');s('mc'+mo,c?hm(c):'');s('mm'+mo,(g||c||p)?hm(m):'');s('mt'+mo,hm(cum));s('mj'+mo,dd(cum))}
+ s('fG',hm(G));s('fC',hm(C));s('fP',hm(P));s('fM',hm(G-C-P));s('fT',hm(cum));s('fTj',dd(cum));s('jG',dd(G));s('jC',dd(C));s('jP',dd(P));s('jM',dd(G-C-P));s('jT',dd(cum));
+ var tot=0,used=0;for(var i=1;i<=2;i++){var n=sv('n'+i,0),r=RM('hr'+i,y,sv('m',11));tot+=n*r;used+=n;s('hsx'+i,eur(n*r))}
+ s('hsX','Total brut : <b>'+eur(tot)+'</b><br>HR restantes après paiement : <b>'+hm(cum-Math.round(used*60))+'</b>')}
+function renderSHR(){S.hr=S.hr||{};var y=S.year,P=(S.hr.p||{})[y]||{},D=(S.hr.d||{})[y]||{},j=R('jour',473),so=R('soj',486),
+ h='<div class="card"><b>Suivi des HR et RC '+y+'</b><div class="n">Les HR du jour se saisissent dans la Gestion journalière : positives = gagnées, négatives (ex. -2:00) = consommées. Les HR payées se saisissent ci-dessous, mois par mois.</div><div style="margin-top:8px"><label>Référence : solde HR de l’année précédente (h:mm)</label><input type="text" data-hs="open" placeholder="'+hm(hrOpen(y,3))+'" value="'+String((S.hr.s||{})[y]||'').replace(/"/g,'')+'"><div class="n" style="margin-top:4px">Sans saisie, c’est le solde de fin de l’année précédente.</div></div></div>';
+ h+='<div class="card sc"><table><thead><tr><th>Mois</th><th>Gagnées</th><th>Consommées</th><th>Date demande</th><th>HR payées</th><th>Solde du mois</th><th>Total</th><th>Total en jours</th></tr></thead><tbody><tr><td>Report '+(y-1)+'</td><td></td><td></td><td></td><td></td><td></td><td id="mR"></td><td id="mRj"></td></tr>';
+ for(var mo=0;mo<12;mo++)h+='<tr><td>'+MOIS[mo]+'</td><td id="mg'+mo+'"></td><td id="mc'+mo+'"></td><td><input type="date" data-hs="d'+mo+'" value="'+(D[mo]||'')+'" style="width:140px"></td><td><input type="text" data-hs="p'+mo+'" value="'+String(P[mo]||'').replace(/"/g,'')+'" style="width:80px"></td><td id="mm'+mo+'"></td><td id="mt'+mo+'"></td><td id="mj'+mo+'"></td></tr>';
+ h+='</tbody><tfoot><tr><td>Année '+y+'</td><td id="fG"></td><td id="fC"></td><td></td><td id="fP"></td><td id="fM"></td><td id="fT"></td><td id="fTj"></td></tr><tr><td>En jours (1 j = '+hm(j)+')</td><td id="jG"></td><td id="jC"></td><td></td><td id="jP"></td><td id="jM"></td><td id="jT"></td><td></td></tr></tfoot></table></div>';
+ h+='<div class="card"><b>Heures de récupération (HR) → jours de RC</b><div class="g" style="margin-top:8px"><div><label>HR : heures</label><input type="number" min="0" id="hr2h" value="0"></div><div><label>HR : minutes</label><input type="number" min="0" max="59" id="hr2m" value="0"></div></div><div class="res" id="hr2r" style="line-height:1.7"></div><div class="n" style="margin-top:6px">1 jour = '+hm(j)+' en HR/DP et '+hm(so)+' en HR/SO (modifiable dans Réglages).</div></div>';
+ var sim='';for(var i=1;i<=2;i++)sim+='<div class="g3" style="margin-top:8px"><div><label>Tranche '+i+' : heures</label><input type="number" step="0.01" data-hs="n'+i+'" value="'+sv('n'+i,0)+'"></div><div><label>Taux brut (€/h)</label><div style="padding:9px 0">'+eur(RM('hr'+i,y,sv('m',11)))+'</div></div><div><label>Montant</label><div id="hsx'+i+'" style="padding:9px 0"></div></div></div>';
+ h+='<div class="card"><b>Simulation de paiement des HR</b><div class="n">Heures payées par tranche, aux taux en vigueur le mois choisi (modifiables dans Réglages).</div>'+hrMsel()+sim+'<div class="res" id="hsX" style="margin-top:8px;line-height:1.7"></div></div>';
+ $('#shr').innerHTML=h;hrUpd();hrFill()}
+function hrCodes(){return String(S.set.hrcodes==null?'RD, RC, RCN, N':S.set.hrcodes).toUpperCase().split(/[\s,;]+/).filter(Boolean)}
+function sunRank(k){var y=+k.slice(0,4),d=new Date(y,0,1);while(d.getDay()!==0)d.setDate(d.getDate()+1);var n=0;while(d.getFullYear()===y){var kk=key(y,d.getMonth(),d.getDate());if(kk>k)break;var D=S.days[kk];if(D&&D.s&&D.e)n++;d.setDate(d.getDate()+7)}return n}
+function hrAutoInfo(k){var D=S.days[k]||{},wd=new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10)).getDay(),m=0,why=[],w=!!(D.s&&D.e);
+ if(w&&wd===6){m+=R('hrsam',473);why.push('samedi travaillé')}
+ if(w&&wd===0){var n=sunRank(k);m+=n<=R('hrndim',7)?R('hrdim1',709):R('hrdim2',946);why.push('dimanche travaillé n°'+n)}
+ var hit=false;if(D.hp){var t=String(D.hp).toUpperCase().split(/[\s\/,;+]+/).filter(Boolean);hit=hrCodes().some(function(c){return (c==='RC'&&D.rcA)?false:t.indexOf(c)>=0})}if(hit){m-=R('jour',473);why.push('jour de repos RD/RC/N')}
+ return m?{m:m,why:why.join(' + ')}:null}
+function hrDay(k){var D=S.days[k]||{},ha=D.ha?pHM(D.ha):0;if(D.hr!=null&&String(D.hr).trim()!=='')return pHM(D.hr)+ha;var a=hrAutoInfo(k);return (a?a.m:0)+ha}
+function hrSg(m){return (m>0?'+':'')+sh(m)}
+function hrLine(k){var D=S.days[k]||{},a=hrAutoInfo(k),man=D.hr!=null&&String(D.hr).trim()!=='',ha=D.ha?pHM(D.ha):0,base=man?pHM(D.hr):(a?a.m:0),pr=[];if(man)pr.push('imposée '+hrSg(pHM(D.hr))+(a?' (remplace l’automatique '+hrSg(a.m)+')':''));else if(a)pr.push('automatique '+hrSg(a.m)+' ('+a.why+')');if(ha)pr.push('ajustement '+hrSg(ha));var cc=(S.cp||{})[k],hint=(cc&&cc!=='RC'&&hrCodes().indexOf(String(cc).toUpperCase())>=0&&!(a&&a.why.indexOf('repos')>=0))?'<div class="n">'+cc+' posé dans Congés : aucune HR n’est déduite tant que « '+cc+' » n’est pas inscrit dans Position.</div>':'';var dup=rcDup(k)?'<div class="bad" style="font-size:13px;margin-top:4px">RC déjà inscrit dans Congés et dans Position : la déduction n’est comptée qu’une seule fois.</div>':'';return dup+(pr.length?'<div class="n">HR du jour : <b>'+hrSg(base+ha)+'</b> — '+pr.join(' · ')+'</div>':'')+hint}
+var LB=['CA','CAS','CF','CRTT','CET','CAM','CAR'];
+function bkNd(){return Object.keys(S.days||{}).filter(function(k){var o=S.days[k];return o&&(o.s||o.e)}).length+Object.keys(S.cp||{}).length}
+function bkAge(){if(!S.lastExp)return null;var a=Math.floor((Date.now()-new Date(S.lastExp).getTime())/864e5);return a<0?0:a}
+function bkRemind(){var el=document.getElementById('bkr');if(!el)return;var a=bkAge(),snz=S.bkSnooze&&new Date(S.bkSnooze).getTime()>Date.now();
+ if(bkNd()===0||(a!==null&&a<7)||snz){el.innerHTML='';return}
+ el.innerHTML='<div class="card" style="border-color:#c77700"><b class="warn">Rappel de sauvegarde</b><div class="n" style="margin-top:4px">'+(a===null?'Vous n’avez encore fait aucune sauvegarde externe de vos données.':'Votre dernière sauvegarde externe date d’il y a <b>'+a+' jour'+(a>1?'s':'')+'</b>.')+' Faites un « Exporter en JSON » (Réglages) pour ne rien perdre.</div><div class="g" style="margin-top:8px"><button class="p" data-bkr="go">Sauvegarder maintenant</button><button class="p" data-bkr="snz" style="background:#6b7585">Plus tard</button></div></div>'}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-bkr]');if(!b)return;if(b.dataset.bkr==='go'){var t=document.querySelector('.tabs button[data-t="reg"]');if(t)t.click()}else{S.bkSnooze=new Date(Date.now()+3*864e5).toISOString();save();bkRemind()}});
+function carCalc(y){var H=holidays(y),runs=[],cur=null,L=['CA','CAS','CF','CRTT','CET','CAM','CAR'];S.cp=S.cp||{};
+ for(var mo=0;mo<12;mo++){var nd=new Date(y,mo+1,0).getDate();for(var d=1;d<=nd;d++){var k=key(y,mo,d),wd=new Date(y,mo,d).getDay(),wk=wd===0||wd===6,c=S.cp[k],lv=L.indexOf(c)>=0;
+  if(lv&&!wk){if(!cur){cur={start:k,end:k,n:0,other:false};runs.push(cur)}cur.end=k;cur.n++;if(c!=='CA'&&c!=='CAM')cur.other=true}else if(!wk&&!(H[k]&&!c))cur=null}}
+ var ok=[];runs.forEach(function(r){if(r.other||r.n<3)return;var a=new Date(+r.start.slice(0,4),+r.start.slice(5,7)-1,+r.start.slice(8,10)),b=new Date(+r.end.slice(0,4),+r.end.slice(5,7)-1,+r.end.slice(8,10));
+  while(a.getDay()!==6)a.setDate(a.getDate()-1);while(b.getDay()!==6)b.setDate(b.getDate()+1);
+  if(Math.round((b-a)/864e5)!==7)return;var W=0;for(var i=2;i<=6;i++){var dd=new Date(a.getFullYear(),a.getMonth(),a.getDate()+i);if(!H[key(dd.getFullYear(),dd.getMonth(),dd.getDate())])W++}if(r.n!==W)return;
+  var ka=key(a.getFullYear(),a.getMonth(),a.getDate()),kb=key(b.getFullYear(),b.getMonth(),b.getDate()),wa=S.days[ka]&&S.days[ka].s&&S.days[ka].e,wb=S.days[kb]&&S.days[kb].s&&S.days[kb].e;
+  if(wa&&wb)ok.push({a:r.start,b:r.end})});
+ return ok}
+function carInfo(){var l=carCalc(S.year),fm=function(k){return k.slice(8)+'/'+k.slice(5,7)};return '<div class="n" style="margin-top:6px"><b>CAR crédités : '+l.length+'</b>'+(l.length?' (1 par période : '+l.map(function(p){return fm(p.a)+' au '+fm(p.b)}).join(' ; ')+').':' : aucune période ne remplit encore les conditions (une seule semaine de CA seuls, samedis de début et de fin travaillés).')+'</div>'}
+function camCarRows(y){var cm=0,cr=0,p=String(y);Object.keys(S.cp||{}).forEach(function(k){if(k.slice(0,4)===p){if(S.cp[k]==='CAM')cm++;if(S.cp[k]==='CAR')cr++}});var cd=S.set.cam,has=cd!=null&&cd!=='',due=carCalc(y).length+(+S.set.car||0),f=function(n,d,q){var re=d-q;return '<tr><td>'+n+'</td><td>'+d+'</td><td>'+q+'</td><td class="'+(re<0?'bad':'')+'">'+re+'</td></tr>'};
+ return (has?f('CAM',+cd,cm):'<tr><td>CAM</td><td>—</td><td>'+cm+'</td><td>—</td></tr>')+f('CAR',due,cr)}
+function scrollMonth(){try{var n=new Date(),c=(S.year===n.getFullYear())?document.getElementById('anm'+n.getMonth()):null,th=document.querySelector('.tabs'),off=(th?th.offsetHeight:0)+8;if(c)window.scrollTo(0,c.getBoundingClientRect().top+window.scrollY-off);else window.scrollTo(0,0)}catch(e){window.scrollTo(0,0)}}
+function scrollToday(){try{var n=new Date(),tc=document.querySelector('#cal .card[data-k="'+key(n.getFullYear(),n.getMonth(),n.getDate())+'"]'),th=document.querySelector('.tabs'),off=(th?th.offsetHeight:0)+8;if(tc&&!document.getElementById('cal').hidden)window.scrollTo(0,tc.getBoundingClientRect().top+window.scrollY-off);else window.scrollTo(0,0)}catch(e){}}
+document.addEventListener('click',function(e){var tb=e.target.closest&&e.target.closest('.tabs button');if(tb){if(tb.dataset.t==='cal')scrollToday();else if(tb.dataset.t==='an')scrollMonth();else window.scrollTo(0,0)}});
+document.addEventListener('input',function(e){var t=e.target;if(t.dataset&&t.dataset.hx){S.set.hrcodes=t.value;save()}});
+var BKK=KEY+'-sauvegarde',bkArm=false;
+function bkMsg(t,ok){var e=document.getElementById('bkst');if(e){e.textContent=t;e.className=ok===false?'n bad':'n'}}
+function bkDate(iso){try{return new Date(iso).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}catch(e){return iso}}
+function bkLast(){try{var r=localStorage.getItem(BKK);return r?JSON.parse(r):null}catch(e){return null}}
+function bkApply(o){if(!o||!o.set||!o.days)return false;S=o;habMig();save();renderCal();renderBil();renderReg();return true}
+function stOk(){try{localStorage.setItem('__t','1');localStorage.removeItem('__t');return true}catch(e){return false}}
+function bkInfo(){var e=document.getElementById('bkinfo');if(!e)return;var nd=Object.keys(S.days||{}).filter(function(k){var o=S.days[k];return o&&(o.s||o.e)}).length,nc=Object.keys(S.cp||{}).length,ok=stOk();e.innerHTML='Enregistrement automatique dans ce navigateur : <b class="'+(ok?'ok':'bad')+'">'+(ok?'actif':'BLOQUÉ')+'</b><br>Données actuelles : '+nd+' jour(s) de service saisi(s), '+nc+' jour(s) dans le plan de congés.<br>Dernière sauvegarde externe (export ou copie) : <b>'+(S.lastExp?bkDate(S.lastExp):'jamais')+'</b>'}
+function bkInit(){bkInfo();var l=bkLast();bkMsg(l&&l.date?'Dernière sauvegarde : '+bkDate(l.date):'Aucune sauvegarde manuelle pour le moment.');
+ $('#bks').onclick=function(){try{save();var d=new Date().toISOString();localStorage.setItem(BKK,JSON.stringify({date:d,data:S}));bkMsg('Sauvegardé le '+bkDate(d)+'.')}catch(e){bkMsg('Le navigateur bloque le stockage local : utilisez « Exporter en JSON ».',false)}};
+ $('#bkl').onclick=function(){var l=bkLast();if(!l||!l.data){bkMsg('Aucune sauvegarde à charger.',false);return}
+  if(!bkArm){bkArm=true;$('#bkl').textContent='Confirmer le chargement';bkMsg('Cela remplace vos données actuelles par la sauvegarde du '+bkDate(l.date)+'. Touchez « Confirmer le chargement » pour continuer.',false);setTimeout(function(){bkArm=false;var b=document.getElementById('bkl');if(b)b.textContent='Charger'},8000);return}
+  bkArm=false;if(bkApply(JSON.parse(JSON.stringify(l.data))))bkMsg('Sauvegarde du '+bkDate(l.date)+' chargée.')};
+ $('#bke').onclick=async function(){var prevE=S.lastExp;S.lastExp=new Date().toISOString();save();var d=new Date(),fn='gestion-sauvegarde-'+key(d.getFullYear(),d.getMonth(),d.getDate())+'.json',json=JSON.stringify({app:'gestion-by-cbn',version:1,exportedAt:d.toISOString(),data:S},null,2);
+  try{var dl=(window.claude&&window.claude.use)?await window.claude.use('downloads'):null;
+   if(!dl){try{var bl=new Blob([json],{type:'application/json'}),u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u)},500);bkMsg('Fichier téléchargé : '+fn+' (dossier Téléchargements). Si rien ne se télécharge, utilisez « Copier / coller le texte » ci-dessous.');bkInfo();bkRemind()}catch(e){S.lastExp=prevE;save();bkMsg('Le téléchargement n’est pas disponible ici. Ouvrez « Copier / coller le texte » ci-dessous et gardez le texte dans une note.',false);var det=document.querySelector('#reg details');if(det)det.open=true}return}
+   await dl.save({filename:fn,data:json});bkMsg('Fichier proposé au téléchargement : '+fn+'.');bkInfo();bkRemind()}
+  catch(e){S.lastExp=prevE;save();bkMsg(e&&e.code==='declined'?'Téléchargement annulé.':'Téléchargement impossible ('+((e&&e.code)||'erreur')+').',false)}};
+ $('#bki').onclick=function(){$('#bkf').click()};
+ $('#bkf').onchange=function(){var f=this.files&&this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);o=(o&&o.data)?o.data:o;if(bkApply(o))bkMsg('Fichier « '+f.name+' » chargé.');else bkMsg('Ce fichier n’est pas une sauvegarde valide.',false)}catch(e){bkMsg('Fichier illisible.',false)}};r.readAsText(f)}}
+function rcDup(k){var D=S.days&&S.days[k];return !!(S.cp&&S.cp[k]==='RC'&&D&&D.hp&&String(D.hp).toUpperCase().split(/[\s\/,;+]+/).filter(Boolean).indexOf('RC')>=0)}
+var RCRED=' style="background:#c0392b;color:#fff;border-color:#c0392b"';
+function cpAmt(k,c){if(c==='RC')return -R('jour',473);if(c==='PDJ'||c==='PDN'||c==='DN'){var wd=new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10)).getDay();return wd===6?R('pdsam',728):wd===0?R('pddim',1456):R('pdsem',255)}return 0}
+function cpHR(k,old,nw){S.days=S.days||{};var D=S.days[k];if(old===nw)return;if(D&&(D.cpA||D.rcA)){var pv=D.cpA!=null?D.cpA:-R('jour',473),v=pHM(D.ha)-pv;D.ha=v?sh(v):'';delete D.cpA;delete D.rcA}var a=cpAmt(k,nw);if(!a)return;if(nw==='RC'&&D&&D.hp&&String(D.hp).toUpperCase().split(/[\s\/,;+]+/).filter(Boolean).indexOf('RC')>=0)return;D=S.days[k]=D||{};var v2=pHM(D.ha)+a;D.ha=v2?sh(v2):'';D.cpA=a;if(nw==='RC')D.rcA=1}
+function cpToPos(k,old,nw){var D=S.days[k];if(!D||D.hp==null)return;if(old&&hrCodes().indexOf(String(old).toUpperCase())>=0)old='';if(nw&&hrCodes().indexOf(String(nw).toUpperCase())>=0)nw='';var h=String(D.hp),esc=function(x){return x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')},rx=function(c){return new RegExp('(^|[^A-Za-z0-9*])'+esc(c)+'(?![A-Za-z0-9*])','i')};
+ if(old&&rx(old).test(h)){h=nw?h.replace(rx(old),function(m,p){return p+nw}):h.replace(rx(old),function(m,p){return p}).replace(/\s*\/\s*\/\s*/g,' / ').replace(/^\s*[\/+,;]\s*|\s*[\/+,;]\s*$/g,'').replace(/\s{2,}/g,' ').trim();D.hp=h;return}
+ if(nw&&!rx(nw).test(h))D.hp=h?h+' / '+nw:nw}
+(function(){var n=new Date();S.year=n.getFullYear();S.month=n.getMonth()})();
+if(!stOk()){try{var bd=document.createElement('div');bd.className='card';bd.style.borderColor='#c0392b';bd.innerHTML='<b class="bad">Enregistrement bloqué</b><div class="n">Ce navigateur empêche l’application d’enregistrer vos saisies : elles seront perdues à la fermeture. Ouvrez l’application depuis Claude, ou faites un « Exporter en JSON » (Réglages) avant de quitter.</div>';var mn=document.querySelector('main');mn.insertBefore(bd,document.querySelector('.tabs'))}catch(e){}}
+renderCal();renderBil();renderReg();bkRemind();
+try{document.querySelector('.tabs button.on').scrollIntoView({inline:'center',block:'nearest'})}catch(e){}
+setTimeout(scrollToday,350);try{history.scrollRestoration='manual'}catch(e){}
+</script><script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+</script>
+<footer style="text-align:center; padding:16px; font-size:12px; color:#64748b; margin-top:20px;">
+  © 2026 CBN - Tous droits réservés • 
+  <a href="#" onclick="document.getElementById('modal-cgu').style.display='flex'; return false;" style="color:#94a3b8; text-decoration:underline;">CGU & Mentions</a>
+</footer>
+
+<div id="modal-cgu" onclick="if(event.target===this)this.style.display='none'" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:9999; align-items:center; justify-content:center; padding:16px;">
+  <div style="background:#1e293b; color:#f8fafc; max-width:550px; width:100%; border-radius:12px; padding:20px; border:1px solid #334155; max-height:80vh; overflow-y:auto; font-size:13px; line-height:1.5;">
+    <h3 style="margin-top:0; font-size:16px;">Mentions Légales & Conditions Générales d'Utilisation (CGU)</h3>
+    
+    <p><strong>1. Mentions Légales :</strong><br>
+    • <strong>Éditeur de l'application :</strong> MR CORBERAN Richard, 1460 route de la forteresse 87260 SAINT JEAN LIGOURE, Contact : corberobin@gmail.com.<br>
+    • <strong>Hébergeur :</strong> Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis.</p>
+
+    <p><strong>2. Objet et accès :</strong><br>
+    L'application « Gestion By CBN » est un outil de gestion accessible gratuitement. L'utilisation de l'application implique l'acceptation pleine et entière des présentes CGU.</p>
+
+    <p><strong>3. Propriété intellectuelle :</strong><br>
+    L'ensemble des éléments de l'application (code source, architecture, interface graphique, textes, logo) est protégé par le droit d'auteur et demeure la propriété exclusive de CBN. Toute reproduction, modification ou diffusion commerciale sans accord écrit est interdite.</p>
+
+    <p><strong>4. Données personnelles (RGPD) :</strong><br>
+    L'application fonctionne en autonomie locale : toutes les données saisies sont enregistrées exclusivement dans la mémoire de l'appareil de l'utilisateur (localStorage). Aucune donnée personnelle n'est collectée, transmise ou stockée sur un serveur tiers.</p>
+
+    <p><strong>5. Limitation de responsabilité :</strong><br>
+    L'application est fournie « en l'état ». L'éditeur ne saurait être tenu responsable d'une perte de données liée à la suppression du cache du navigateur ou à un changement d'appareil. L'utilisateur est invité à utiliser régulièrement la fonction d'exportation pour sauvegarder ses données.</p>
+
+    <button onclick="document.getElementById('modal-cgu').style.display='none'" style="margin-top:12px; width:100%; padding:10px; background:#3b82f6; color:#fff; border:none; border-radius:8px; font-weight:bold; cursor:pointer;">J'ai compris / Fermer</button>
+  </div>
+</div>
+</body>
+</html>
