@@ -532,10 +532,13 @@ function renderSHR(){S.hr=S.hr||{};var y=S.year,P=(S.hr.p||{})[y]||{},D=(S.hr.d|
  h+='<div class="card"><b>Simulation de paiement des HR</b><div class="n">Heures payées par tranche, aux taux en vigueur le mois choisi (modifiables dans Réglages).</div>'+hrMsel()+sim+'<div class="res" id="hsX" style="margin-top:8px;line-height:1.7"></div></div>';
  $('#shr').innerHTML=h;hrUpd();hrFill()}
 function hrCodes(){return String(SE().hrcodes==null?'RD, RC, RCN, N':SE().hrcodes).toUpperCase().split(/[\s,;]+/).filter(Boolean)}
-function sunRank(k){var y=+k.slice(0,4),d=new Date(y,0,1);while(d.getDay()!==0)d.setDate(d.getDate()+1);var n=0;while(d.getFullYear()===y){var kk=key(y,d.getMonth(),d.getDate());if(kk>k)break;var D=S.days[kk];if(D&&D.s&&D.e)n++;d.setDate(d.getDate()+7)}return n}
+function sunRank(k){var y=+k.slice(0,4),d=new Date(y,0,1);while(d.getDay()!==0)d.setDate(d.getDate()+1);var n=0;while(d.getFullYear()===y){var kk=key(y,d.getMonth(),d.getDate());if(kk>k)break;var D=S.days[kk];if(D&&D.s&&D.e&&isDPday(kk))n++;d.setDate(d.getDate()+7)}return n}
+function hpHas(k,re){var D=S.days[k];return !!(D&&D.hp&&String(D.hp).toUpperCase().split(/[\s\/,;+]+/).filter(Boolean).some(function(t){return re.test(t)}))}
+function isDPday(k){return (S.cp&&S.cp[k]==='DP')||hpHas(k,/^DP/)}
+function isPDday(k){return (S.cp&&['PDJ','PDN','DN'].indexOf(S.cp[k])>=0)||hpHas(k,/^(PDJ|PDN|DN)$/)}
 function hrAutoInfo(k){var D=S.days[k]||{},wd=new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10)).getDay(),m=0,why=[],w=!!(D.s&&D.e);
- if(w&&wd===6){m+=R('hrsam',473);why.push('samedi travaillé')}
- if(w&&wd===0){var n=sunRank(k);m+=n<=R('hrndim',7)?R('hrdim1',709):R('hrdim2',946);why.push('dimanche travaillé n°'+n)}
+ if(w&&wd===6&&!isPDday(k)){m+=R('hrsam',473);why.push('samedi travaillé')}
+ if(w&&wd===0&&!isPDday(k)){if(isDPday(k)){var n=sunRank(k);m+=n<=R('hrndim',7)?R('hrdim1',709):R('hrdim2',946);why.push('dimanche DP n°'+n)}else{m+=R('hrdim2',946);why.push('dimanche travaillé (hors DP)')}}
  var hit=false;if(D.hp){var t=String(D.hp).toUpperCase().split(/[\s\/,;+]+/).filter(Boolean);hit=hrCodes().some(function(c){return (c==='RC'&&D.rcA)?false:t.indexOf(c)>=0})}if(hit){m-=R('jour',473);why.push('jour de repos RD/RC/N')}
  return m?{m:m,why:why.join(' + ')}:null}
 function hrDay(k){var D=S.days[k]||{},ha=D.ha?pHM(D.ha):0,db=arHrDeb(k);if(D.hr!=null&&String(D.hr).trim()!=='')return pHM(D.hr)+ha-db;var a=hrAutoInfo(k);return (a?a.m:0)+ha-db}
