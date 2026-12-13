@@ -89,10 +89,10 @@ function holidays(y){var E=easter(y),H={},add=function(dt,n){H[key(dt.getFullYea
  var pl=function(n){return new Date(E.getFullYear(),E.getMonth(),E.getDate()+n)};
  add(new Date(y,0,1),'Jour de l’an');add(pl(1),'Lundi de Pâques');add(new Date(y,4,1),'Fête du travail');add(new Date(y,4,8),'Victoire 1945');add(pl(39),'Ascension');add(pl(50),'Lundi de Pentecôte');add(new Date(y,6,14),'Fête nationale');add(new Date(y,7,15),'Assomption');add(new Date(y,10,1),'Toussaint');add(new Date(y,10,11),'Armistice');add(new Date(y,11,25),'Noël');return H}
 function calc(d,k){if(!d)return null;var ho=(d.hso!=null&&String(d.hso).trim()!=='')?pHM(d.hso):null;
- if(!d.s||!d.e){if(ho==null)return null;var h0=ho/60*RK('rate',k),i0=d.ij?RK('ijat',k):0;return {vac:0,hs:ho,hsE:h0,ij:i0,tot:h0+i0,fin:0,amp:0}}
+ if(!d.s||!d.e){if(ho==null)return null;var h0=ho/60*RK('rate',k),i0=d.ij?RK('ijat',k):0,h1=h0*netRatio(),i1=d.ij?RK('ijatNet',k):0;return {vac:0,hs:ho,hsE:h0,hsN:h1,ij:i0,ijN:i1,tot:h0+i0,totN:h1+i1,fin:0,amp:0}}
  var s=tm(d.s),e=tm(d.e);if(e<s)e+=1440;e+=(+d.ed||0)*1440;
- var pause=(+d.m||0)+(+d.v||0)+(+d.i||0),vac=e-s-pause,hs=ho!=null?ho:Math.max(0,vac-SE().base),hsE=hs/60*RK('rate',k),ij=d.ij?RK('ijat',k):0;
- return {vac:vac,hs:hs,hsE:hsE,ij:ij,tot:hsE+ij,fin:(s+SE().base+pause)%1440,amp:e-s}}
+ var pause=(+d.m||0)+(+d.v||0)+(+d.i||0),vac=e-s-pause,hs=ho!=null?ho:Math.max(0,vac-SE().base),hsE=hs/60*RK('rate',k),ij=d.ij?RK('ijat',k):0,hsN=hsE*netRatio(),ijN=d.ij?RK('ijatNet',k):0;
+ return {vac:vac,hs:hs,hsE:hsE,hsN:hsN,ij:ij,ijN:ijN,tot:hsE+ij,totN:hsN+ijN,fin:(s+SE().base+pause)%1440,amp:e-s}}
 function posOf(k){var D=S.days[k];if(D&&D.hp!=null)return String(D.hp);return (S.cp&&S.cp[k])||''}
 function dayCard(y,m,d,H){var k=key(y,m,d),dt=new Date(y,m,d),wd=dt.getDay(),we=wd===0||wd===6,fe=H[k],D=S.days[k]||{};
  var cls='card'+(fe?' fe':we?' we':'')+(k===key(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())?' today':'');
@@ -111,7 +111,7 @@ function showRes(card){var D=S.days[card.dataset.k],r=calc(D,card.dataset.k),el=
  var ob=card.querySelector('.ob'),sug=false;if(D&&D.dp){var o=tm(D.dp)+R('ijh',720);ob.textContent=pad(Math.floor((o%1440)/60))+'h'+pad(o%60);if(D.e){var ee=tm(D.e);if(ee<tm(D.dp))ee+=1440;sug=ee>=o&&!D.ij}}else if(ob)ob.textContent='—';
  var hpI=card.querySelector('[data-f="hp"]');if(hpI){var dd2=rcDup(card.dataset.k);hpI.style.color=dd2?'#c0392b':'';hpI.style.borderColor=dd2?'#c0392b':''}var hb=card.querySelector('.hsb');if(hb)hb.innerHTML=(r?'HS du jour : <b>'+hm(r.hs)+'</b>'+(D&&D.hso!=null&&String(D.hso).trim()!==''?' (HS saisies dans Annuel)':'')+'<div class="n">Vacation '+hm(r.vac)+' − DMJ '+hm(SE().base)+' · repas et interruptions décomptés : '+((+D.m||0)+(+D.v||0)+(+D.i||0))+' min</div>':'HS du jour : <b>—</b>')+hrLine(card.dataset.k);
  if(!r){el.textContent='Renseignez prise et fin de service.';return}
- el.innerHTML='Temps de vacation : <b>'+hm(r.vac)+'</b> · fin légale théorique : '+pad(Math.floor(r.fin/60))+'h'+pad(r.fin%60)+'<br>Heures sup : <b>'+hm(r.hs)+'</b> ('+eur(r.hsE)+')'+(r.ij?' · IJAT '+eur(r.ij):'')+' · Gain du jour : <b>'+eur(r.tot)+'</b>'+(sug?'<br>Fin de service après l’heure d’obtention : pensez à cocher l’IJAT.':'')}
+ el.innerHTML='Temps de vacation : <b>'+hm(r.vac)+'</b> · fin légale théorique : '+pad(Math.floor(r.fin/60))+'h'+pad(r.fin%60)+'<br>Heures sup : <b>'+hm(r.hs)+'</b> · brut '+eur(r.hsE)+' · net '+eur(r.hsN)+(r.ij?'<br>IJAT : brut '+eur(r.ij)+' · net '+eur(r.ijN):'')+'<br>Gain du jour (net) : <b>'+eur(r.totN)+'</b>'+(sug?'<br>Fin de service après l’heure d’obtention : pensez à cocher l’IJAT.':'')}
 function monthNotes(y,m){
  var out='',nd=new Date(y,m+1,0).getDate();
  for(var d=1;d<=nd;d++){
